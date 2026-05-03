@@ -1,7 +1,7 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.model.UserAccount;
+import com.fitness.service.AuthService;
+import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import com.shmamsa.dto.SubscriptionRequest;
-import com.shmamsa.dto.SubscriptionResponse;
-import com.shmamsa.service.SubscriptionService;
+import com.fitness.dto.SubscriptionRequest;
+import com.fitness.dto.SubscriptionResponse;
+import com.fitness.service.SubscriptionService;
 
 @RestController
 @RequestMapping("/api/subscriptions")

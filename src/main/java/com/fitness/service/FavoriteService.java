@@ -1,16 +1,16 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.exception.ApiException;
-import com.shmamsa.model.UserAccount;
+import com.fitness.exception.ApiException;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import com.shmamsa.dto.FavoriteRequest;
-import com.shmamsa.dto.FavoriteResponse;
-import com.shmamsa.dto.FavoriteToggleResponse;
-import com.shmamsa.model.Favorite;
-import com.shmamsa.repository.FavoriteRepository;
+import com.fitness.dto.FavoriteRequest;
+import com.fitness.dto.FavoriteResponse;
+import com.fitness.dto.FavoriteToggleResponse;
+import com.fitness.model.Favorite;
+import com.fitness.repository.FavoriteRepository;
 
 @Service
 public class FavoriteService {

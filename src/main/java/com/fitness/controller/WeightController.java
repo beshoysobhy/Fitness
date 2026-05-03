@@ -1,7 +1,7 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.model.UserAccount;
+import com.fitness.service.AuthService;
+import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import com.shmamsa.dto.WeightEntryRequest;
-import com.shmamsa.dto.WeightEntryResponse;
-import com.shmamsa.service.WeightService;
+import com.fitness.dto.WeightEntryRequest;
+import com.fitness.dto.WeightEntryResponse;
+import com.fitness.service.WeightService;
 
 @RestController
 @RequestMapping("/api/weights")

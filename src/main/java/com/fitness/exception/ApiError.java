@@ -1,4 +1,4 @@
-package com.shmamsa.exception;
+package com.fitness.exception;
 
 import java.time.Instant;
 import java.util.List;

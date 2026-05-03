@@ -1,4 +1,4 @@
-package com.shmamsa.validation.customAnnotation;
+package com.fitness.validation.customAnnotation;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

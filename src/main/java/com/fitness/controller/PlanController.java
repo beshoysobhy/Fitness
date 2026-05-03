@@ -1,15 +1,15 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.exception.ApiException;
+import com.fitness.exception.ApiException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import com.shmamsa.dto.CalorieResultResponse;
-import com.shmamsa.dto.FoodResponse;
-import com.shmamsa.dto.PlanResponse;
+import com.fitness.dto.CalorieResultResponse;
+import com.fitness.dto.FoodResponse;
+import com.fitness.dto.PlanResponse;
 
 @RestController
 @RequestMapping("/api")

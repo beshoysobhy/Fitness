@@ -1,7 +1,7 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
-import com.shmamsa.model.Role;
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.Role;
+import com.fitness.model.UserAccount;
 
 import java.time.Instant;
 

@@ -1,18 +1,18 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.exception.ApiException;
-import com.shmamsa.model.UserAccount;
+import com.fitness.exception.ApiException;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import com.shmamsa.dto.PhotoRequest;
-import com.shmamsa.dto.PhotoResponse;
-import com.shmamsa.model.PhotoType;
-import com.shmamsa.model.ProgressPhoto;
-import com.shmamsa.repository.ProgressPhotoRepository;
+import com.fitness.dto.PhotoRequest;
+import com.fitness.dto.PhotoResponse;
+import com.fitness.model.PhotoType;
+import com.fitness.model.ProgressPhoto;
+import com.fitness.repository.ProgressPhotoRepository;
 
 @Service
 public class PhotoService {

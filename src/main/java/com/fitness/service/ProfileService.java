@@ -1,12 +1,12 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.shmamsa.dto.ProfileRequest;
-import com.shmamsa.dto.ProfileResponse;
-import com.shmamsa.model.UserProfile;
-import com.shmamsa.repository.UserProfileRepository;
+import com.fitness.dto.ProfileRequest;
+import com.fitness.dto.ProfileResponse;
+import com.fitness.model.UserProfile;
+import com.fitness.repository.UserProfileRepository;
 
 @Service
 public class ProfileService {

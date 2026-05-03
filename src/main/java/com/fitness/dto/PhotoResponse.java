@@ -1,8 +1,8 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.time.Instant;
-import com.shmamsa.model.PhotoType;
-import com.shmamsa.model.ProgressPhoto;
+import com.fitness.model.PhotoType;
+import com.fitness.model.ProgressPhoto;
 
 public record PhotoResponse(
         PhotoType type,

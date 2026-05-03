@@ -1,4 +1,4 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 public record CalorieResultResponse(
         String food,

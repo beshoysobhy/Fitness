@@ -1,7 +1,7 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.model.UserAccount;
+import com.fitness.service.AuthService;
+import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.shmamsa.dto.ProfileRequest;
-import com.shmamsa.dto.ProfileResponse;
-import com.shmamsa.service.ProfileService;
+import com.fitness.dto.ProfileRequest;
+import com.fitness.dto.ProfileResponse;
+import com.fitness.service.ProfileService;
 
 @RestController
 @RequestMapping("/api/profile")

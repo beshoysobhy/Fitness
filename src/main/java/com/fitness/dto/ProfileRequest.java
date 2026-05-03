@@ -1,4 +1,4 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;

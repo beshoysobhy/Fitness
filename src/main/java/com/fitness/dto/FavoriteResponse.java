@@ -1,7 +1,7 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.time.Instant;
-import com.shmamsa.model.Favorite;
+import com.fitness.model.Favorite;
 
 public record FavoriteResponse(
         Long id,

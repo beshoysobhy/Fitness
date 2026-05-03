@@ -1,7 +1,7 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.time.Instant;
-import com.shmamsa.model.ContactMessage;
+import com.fitness.model.ContactMessage;
 
 public record ContactResponse(
         Long id,

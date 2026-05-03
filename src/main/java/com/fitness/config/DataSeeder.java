@@ -1,8 +1,8 @@
-package com.shmamsa.config;
+package com.fitness.config;
 
-import com.shmamsa.model.Role;
-import com.shmamsa.model.UserAccount;
-import com.shmamsa.repository.UserAccountRepository;
+import com.fitness.model.Role;
+import com.fitness.model.UserAccount;
+import com.fitness.repository.UserAccountRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;

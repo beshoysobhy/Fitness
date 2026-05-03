@@ -1,6 +1,6 @@
-package com.shmamsa.model;
+package com.fitness.model;
 
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.UserAccount;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

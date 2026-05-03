@@ -1,8 +1,8 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import com.shmamsa.model.WorkoutProgress;
+import com.fitness.model.WorkoutProgress;
 
 public record WorkoutProgressResponse(
         int completed,

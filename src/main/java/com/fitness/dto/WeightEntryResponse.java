@@ -1,9 +1,9 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import com.shmamsa.model.WeightEntry;
+import com.fitness.model.WeightEntry;
 
 public record WeightEntryResponse(
         Long id,

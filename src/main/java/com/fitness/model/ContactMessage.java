@@ -1,4 +1,4 @@
-package com.shmamsa.model;
+package com.fitness.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

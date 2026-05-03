@@ -1,9 +1,9 @@
-package com.shmamsa.repository;
+package com.fitness.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.UserAccount;
 
 public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
     Optional<UserAccount> findByEmailIgnoreCase(String email);

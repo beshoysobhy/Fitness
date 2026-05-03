@@ -1,23 +1,23 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.exception.ApiException;
-import com.shmamsa.model.Role;
-import com.shmamsa.model.UserAccount;
-import com.shmamsa.security.AuthTokenGenerator;
-import com.shmamsa.util.StringNormalizer;
-import com.shmamsa.repository.UserAccountRepository;
+import com.fitness.exception.ApiException;
+import com.fitness.model.Role;
+import com.fitness.model.UserAccount;
+import com.fitness.security.AuthTokenGenerator;
+import com.fitness.util.StringNormalizer;
+import com.fitness.repository.UserAccountRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import com.shmamsa.dto.AuthResponse;
-import com.shmamsa.dto.LoginRequest;
-import com.shmamsa.dto.RegisterRequest;
-import com.shmamsa.dto.UserResponse;
-import com.shmamsa.model.AuthSession;
-import com.shmamsa.repository.AuthSessionRepository;
+import com.fitness.dto.AuthResponse;
+import com.fitness.dto.LoginRequest;
+import com.fitness.dto.RegisterRequest;
+import com.fitness.dto.UserResponse;
+import com.fitness.model.AuthSession;
+import com.fitness.repository.AuthSessionRepository;
 
 @Service
 public class AuthService {

@@ -1,4 +1,4 @@
-package com.shmamsa.util;
+package com.fitness.util;
 
 public final class StringNormalizer {
     private StringNormalizer() {

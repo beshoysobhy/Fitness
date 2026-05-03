@@ -1,4 +1,4 @@
-package com.shmamsa.security;
+package com.fitness.security;
 
 import org.springframework.stereotype.Component;
 

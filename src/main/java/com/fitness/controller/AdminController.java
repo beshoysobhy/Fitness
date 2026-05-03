@@ -1,21 +1,21 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.dto.UserResponse;
-import com.shmamsa.repository.ContactMessageRepository;
-import com.shmamsa.dto.ContactResponse;
-import com.shmamsa.service.ContactService;
-import com.shmamsa.repository.FavoriteRepository;
-import com.shmamsa.repository.SubscriptionRepository;
-import com.shmamsa.repository.UserAccountRepository;
-import com.shmamsa.repository.WeightEntryRepository;
+import com.fitness.service.AuthService;
+import com.fitness.dto.UserResponse;
+import com.fitness.repository.ContactMessageRepository;
+import com.fitness.dto.ContactResponse;
+import com.fitness.service.ContactService;
+import com.fitness.repository.FavoriteRepository;
+import com.fitness.repository.SubscriptionRepository;
+import com.fitness.repository.UserAccountRepository;
+import com.fitness.repository.WeightEntryRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import com.shmamsa.dto.AdminSummaryResponse;
+import com.fitness.dto.AdminSummaryResponse;
 
 @RestController
 @RequestMapping("/api/admin")

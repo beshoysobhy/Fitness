@@ -1,14 +1,14 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import com.shmamsa.dto.SubscriptionRequest;
-import com.shmamsa.dto.SubscriptionResponse;
-import com.shmamsa.model.Subscription;
-import com.shmamsa.repository.SubscriptionRepository;
+import com.fitness.dto.SubscriptionRequest;
+import com.fitness.dto.SubscriptionResponse;
+import com.fitness.model.Subscription;
+import com.fitness.repository.SubscriptionRepository;
 
 @Service
 public class SubscriptionService {

@@ -1,4 +1,4 @@
-package com.shmamsa.model;
+package com.fitness.model;
 
 public enum PhotoType {
     BEFORE,

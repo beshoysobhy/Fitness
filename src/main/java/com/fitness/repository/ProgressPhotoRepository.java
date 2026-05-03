@@ -1,11 +1,11 @@
-package com.shmamsa.repository;
+package com.fitness.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
-import com.shmamsa.model.PhotoType;
-import com.shmamsa.model.ProgressPhoto;
+import com.fitness.model.PhotoType;
+import com.fitness.model.ProgressPhoto;
 
 public interface ProgressPhotoRepository extends JpaRepository<ProgressPhoto, Long> {
     List<ProgressPhoto> findByUserId(Long userId);

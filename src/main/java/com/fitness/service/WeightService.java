@@ -1,18 +1,18 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.exception.ApiException;
-import com.shmamsa.service.ProfileService;
-import com.shmamsa.dto.ProfileRequest;
-import com.shmamsa.repository.UserProfileRepository;
-import com.shmamsa.model.UserAccount;
+import com.fitness.exception.ApiException;
+import com.fitness.service.ProfileService;
+import com.fitness.dto.ProfileRequest;
+import com.fitness.repository.UserProfileRepository;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import com.shmamsa.dto.WeightEntryRequest;
-import com.shmamsa.dto.WeightEntryResponse;
-import com.shmamsa.model.WeightEntry;
-import com.shmamsa.repository.WeightEntryRepository;
+import com.fitness.dto.WeightEntryRequest;
+import com.fitness.dto.WeightEntryResponse;
+import com.fitness.model.WeightEntry;
+import com.fitness.repository.WeightEntryRepository;
 
 @Service
 public class WeightService {

@@ -1,14 +1,14 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import com.shmamsa.dto.ContactRequest;
-import com.shmamsa.dto.ContactResponse;
-import com.shmamsa.model.ContactMessage;
-import com.shmamsa.repository.ContactMessageRepository;
+import com.fitness.dto.ContactRequest;
+import com.fitness.dto.ContactResponse;
+import com.fitness.model.ContactMessage;
+import com.fitness.repository.ContactMessageRepository;
 
 @Service
 public class ContactService {

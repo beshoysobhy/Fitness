@@ -1,8 +1,8 @@
-package com.shmamsa.dto;
+package com.fitness.dto;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import com.shmamsa.model.Subscription;
+import com.fitness.model.Subscription;
 
 public record SubscriptionResponse(
         Long id,

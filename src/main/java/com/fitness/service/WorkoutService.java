@@ -1,13 +1,13 @@
-package com.shmamsa.service;
+package com.fitness.service;
 
-import com.shmamsa.model.UserAccount;
+import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import com.shmamsa.dto.WorkoutProgressResponse;
-import com.shmamsa.model.WorkoutProgress;
-import com.shmamsa.repository.WorkoutProgressRepository;
+import com.fitness.dto.WorkoutProgressResponse;
+import com.fitness.model.WorkoutProgress;
+import com.fitness.repository.WorkoutProgressRepository;
 
 @Service
 public class WorkoutService {

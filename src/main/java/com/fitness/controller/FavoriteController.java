@@ -1,7 +1,7 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.model.UserAccount;
+import com.fitness.service.AuthService;
+import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import com.shmamsa.dto.FavoriteRequest;
-import com.shmamsa.dto.FavoriteResponse;
-import com.shmamsa.dto.FavoriteToggleResponse;
-import com.shmamsa.service.FavoriteService;
+import com.fitness.dto.FavoriteRequest;
+import com.fitness.dto.FavoriteResponse;
+import com.fitness.dto.FavoriteToggleResponse;
+import com.fitness.service.FavoriteService;
 
 @RestController
 @RequestMapping("/api/favorites")

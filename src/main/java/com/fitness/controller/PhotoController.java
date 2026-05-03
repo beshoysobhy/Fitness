@@ -1,7 +1,7 @@
-package com.shmamsa.controller;
+package com.fitness.controller;
 
-import com.shmamsa.service.AuthService;
-import com.shmamsa.model.UserAccount;
+import com.fitness.service.AuthService;
+import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,10 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
-import com.shmamsa.dto.PhotoRequest;
-import com.shmamsa.dto.PhotoResponse;
-import com.shmamsa.model.PhotoType;
-import com.shmamsa.service.PhotoService;
+import com.fitness.dto.PhotoRequest;
+import com.fitness.dto.PhotoResponse;
+import com.fitness.model.PhotoType;
+import com.fitness.service.PhotoService;
 
 @RestController
 @RequestMapping("/api/photos")
