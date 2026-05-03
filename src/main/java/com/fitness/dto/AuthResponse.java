@@ -1,0 +1,6 @@
+package com.shmamsa.dto;
+
+public record AuthResponse(
+        String token,
+        UserResponse user
+) {}
