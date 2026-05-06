@@ -15,4 +15,8 @@ public class AuthTokenGenerator {
         secureRandom.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
+
+    public String generate() {
+        return generateToken();
+    }
 }

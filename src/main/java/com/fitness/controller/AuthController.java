@@ -1,17 +1,9 @@
 package com.fitness.controller;
 
+import com.fitness.dto.*;
 import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.fitness.dto.AuthResponse;
-import com.fitness.dto.LoginRequest;
-import com.fitness.dto.RegisterRequest;
-import com.fitness.dto.UserResponse;
+import org.springframework.web.bind.annotation.*;
 import com.fitness.service.AuthService;
 
 @RestController
@@ -37,6 +29,24 @@ public class AuthController {
     public UserResponse me(@RequestHeader("Authorization") String authorizationHeader) {
         UserAccount user = authService.requireUser(authorizationHeader);
         return UserResponse.from(user);
+    }
+
+    @PutMapping("/change-password")
+    public void changePassword(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @Valid @RequestBody ChangePasswordRequest request
+    ) {
+        authService.changePassword(authorizationHeader, request);
+    }
+
+    @PostMapping("/forgot-password")
+    public ForgotPasswordResponse forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        return authService.forgotPassword(request);
+    }
+
+    @PostMapping("/reset-password")
+    public void resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request);
     }
 
     @PostMapping("/logout")

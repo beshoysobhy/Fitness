@@ -1,8 +1,6 @@
 package com.fitness.service;
 
 import com.fitness.exception.ApiException;
-import com.fitness.service.ProfileService;
-import com.fitness.dto.ProfileRequest;
 import com.fitness.repository.UserProfileRepository;
 import com.fitness.model.UserAccount;
 import org.springframework.stereotype.Service;

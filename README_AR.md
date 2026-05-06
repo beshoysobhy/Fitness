@@ -8,7 +8,7 @@
 src
 └── main
     ├── java
-    │   └── com.shmamsa
+    │   └── com.fitness
     │       ├── config
     │       ├── controller
     │       ├── dto
@@ -20,7 +20,7 @@ src
     │       ├── util
     │       ├── validation
     │       │   └── customAnnotation
-    │       └── ShmamsaApplication.java
+    │       └── FitnessApplication.java
     └── resources
         ├── application.properties
         └── static
@@ -54,7 +54,7 @@ spring.datasource.password=YOUR_PASSWORD
 5. شغل ملف:
 
 ```text
-src/main/java/com/shmamsa/ShmamsaApplication.java
+src/main/java/com/fitness/FitnessApplication.java
 ```
 
 6. افتح الموقع:
@@ -84,11 +84,11 @@ http://localhost:8080/admin.html
 
 # شرح الفولدرات
 
-## 1. `com.shmamsa`
+## 1. `com.fitness`
 
-### `ShmamsaApplication.java`
+### `FitnessApplication.java`
 ده الملف الرئيسي للمشروع.
-هو نقطة تشغيل Spring Boot. لما تدوس Run عليه، Spring Boot يبدأ يشغل السيرفر الداخلي Tomcat، ويقرأ كل Controllers وServices وRepositories وConfig الموجودة تحت package `com.shmamsa`.
+هو نقطة تشغيل Spring Boot. لما تدوس Run عليه، Spring Boot يبدأ يشغل السيرفر الداخلي Tomcat، ويقرأ كل Controllers وServices وRepositories وConfig الموجودة تحت package `com.fitness`.
 
 ---
 
@@ -387,5 +387,5 @@ GET    /api/admin/messages
 - الباسورد متشفر بـ BCrypt.
 - كل بيانات المستخدم المهمة في MySQL بدل `localStorage`.
 - `localStorage` أصبح فقط لتخزين token وبيانات بسيطة للواجهة.
-- لو غيرت package name، لازم تعدل كل imports. النسخة دي متعدلة بالكامل على `com.shmamsa`.
+- لو غيرت package name، لازم تعدل كل imports. النسخة دي متعدلة بالكامل على `com.fitness`.
 - لو IntelliJ مش مظهر الفولدرات بنفس الشكل، افتح Project View واختار عرض `Project` أو فعل Compact Middle Packages.

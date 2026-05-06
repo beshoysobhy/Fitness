@@ -1,20 +1,46 @@
 document.addEventListener('DOMContentLoaded', loadAdminDashboard);
 
 async function loadAdminDashboard() {
-    if (!FitTrackApi.getToken()) {
+    const token = FitTrackApi.getToken();
+
+    if (!token) {
         window.location.href = 'sign.html';
         return;
     }
 
     try {
+        const meResponse = await fetch('/api/auth/me', {
+            headers: {
+                'Authorization': 'Bearer ' + token
+            }
+        });
+
+        if (!meResponse.ok) {
+            localStorage.removeItem('fittrackToken');
+            window.location.href = 'sign.html';
+            return;
+        }
+
+        const currentUser = await meResponse.json();
+
+        if (currentUser.role !== 'ADMIN') {
+            alert('Admin only page');
+            window.location.href = 'Home.html';
+            return;
+        }
+
+        window.currentUser = currentUser;
+
         const [summary, users, messages] = await Promise.all([
             FitTrackApi.adminSummary(),
             FitTrackApi.adminUsers(),
             FitTrackApi.adminMessages()
         ]);
+
         renderSummary(summary);
         renderUsers(users);
         renderMessages(messages);
+
     } catch (error) {
         showAdminAlert(error.message || 'Could not load admin dashboard. Use admin@fittrack.com / Admin@12345');
     }

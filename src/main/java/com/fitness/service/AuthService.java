@@ -1,8 +1,11 @@
 package com.fitness.service;
 
+import com.fitness.dto.*;
 import com.fitness.exception.ApiException;
+import com.fitness.model.PasswordResetToken;
 import com.fitness.model.Role;
 import com.fitness.model.UserAccount;
+import com.fitness.repository.PasswordResetTokenRepository;
 import com.fitness.security.AuthTokenGenerator;
 import com.fitness.util.StringNormalizer;
 import com.fitness.repository.UserAccountRepository;
@@ -12,10 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import com.fitness.dto.AuthResponse;
-import com.fitness.dto.LoginRequest;
-import com.fitness.dto.RegisterRequest;
-import com.fitness.dto.UserResponse;
+
 import com.fitness.model.AuthSession;
 import com.fitness.repository.AuthSessionRepository;
 
@@ -25,15 +25,18 @@ public class AuthService {
     private final AuthSessionRepository sessionRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthTokenGenerator tokenGenerator;
+    private final PasswordResetTokenRepository resetTokenRepository;
 
     public AuthService(UserAccountRepository userRepository,
                        AuthSessionRepository sessionRepository,
                        PasswordEncoder passwordEncoder,
-                       AuthTokenGenerator tokenGenerator) {
+                       AuthTokenGenerator tokenGenerator,
+                       PasswordResetTokenRepository resetTokenRepository) {
         this.userRepository = userRepository;
         this.sessionRepository = sessionRepository;
         this.passwordEncoder = passwordEncoder;
         this.tokenGenerator = tokenGenerator;
+        this.resetTokenRepository = resetTokenRepository;
     }
 
     @Transactional
@@ -62,7 +65,9 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         UserAccount user = userRepository.findByEmailIgnoreCase(StringNormalizer.normalizeEmail(request.email()))
                 .orElseThrow(() -> ApiException.unauthorized("Invalid email or password"));
-
+        if (!user.isActive()) {
+            throw ApiException.forbidden("This account is disabled");
+        }
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw ApiException.unauthorized("Invalid email or password");
         }
@@ -82,6 +87,9 @@ public class AuthService {
         AuthSession session = sessionRepository.findByToken(token)
                 .orElseThrow(() -> ApiException.unauthorized("You must sign in first"));
 
+        if (!session.getUser().isActive()) {
+            throw ApiException.forbidden("This account is disabled");
+        }
         if (session.getExpiresAt().isBefore(Instant.now())) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Session expired. Please sign in again");
         }
@@ -119,5 +127,59 @@ public class AuthService {
             throw ApiException.unauthorized("Empty token");
         }
         return token;
+    }
+
+    @Transactional
+    public void changePassword(String authorizationHeader, ChangePasswordRequest request) {
+        UserAccount user = requireUser(authorizationHeader);
+
+        if (!passwordEncoder.matches(request.oldPassword(), user.getPasswordHash())) {
+            throw ApiException.badRequest("Old password is incorrect");
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public ForgotPasswordResponse forgotPassword(ForgotPasswordRequest request) {
+        String email = StringNormalizer.normalizeEmail(request.email());
+
+        UserAccount user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> ApiException.notFound("No account found with this email"));
+
+        String token = tokenGenerator.generate();
+
+        PasswordResetToken resetToken = new PasswordResetToken();
+        resetToken.setUser(user);
+        resetToken.setToken(token);
+
+        resetTokenRepository.save(resetToken);
+
+        return new ForgotPasswordResponse(
+                "Reset token created successfully. In real projects this token is sent by email.",
+                token
+        );
+    }
+
+    @Transactional
+    public void resetPassword(ResetPasswordRequest request) {
+        PasswordResetToken resetToken = resetTokenRepository.findByToken(request.token())
+                .orElseThrow(() -> ApiException.badRequest("Invalid reset token"));
+
+        if (resetToken.isUsed()) {
+            throw ApiException.badRequest("Reset token already used");
+        }
+
+        if (resetToken.getExpiresAt().isBefore(Instant.now())) {
+            throw ApiException.badRequest("Reset token expired");
+        }
+
+        UserAccount user = resetToken.getUser();
+        user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        userRepository.save(user);
+
+        resetToken.setUsed(true);
+        resetTokenRepository.save(resetToken);
     }
 }

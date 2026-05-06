@@ -32,6 +32,12 @@ public class UserAccount {
     @Column(nullable = false, length = 20)
     private Role role = Role.USER;
 
+    @Column(nullable = false)
+    private boolean active = true;
+
+    @Column(length = 255)
+    private String avatarUrl;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -62,4 +68,20 @@ public class UserAccount {
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
 }

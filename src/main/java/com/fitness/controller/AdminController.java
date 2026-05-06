@@ -1,71 +1,90 @@
 package com.fitness.controller;
 
-import com.fitness.service.AuthService;
-import com.fitness.dto.UserResponse;
-import com.fitness.repository.ContactMessageRepository;
+import com.fitness.dto.AdminSummaryResponse;
 import com.fitness.dto.ContactResponse;
-import com.fitness.service.ContactService;
-import com.fitness.repository.FavoriteRepository;
-import com.fitness.repository.SubscriptionRepository;
-import com.fitness.repository.UserAccountRepository;
-import com.fitness.repository.WeightEntryRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.fitness.dto.UserResponse;
+import com.fitness.service.AdminService;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import com.fitness.dto.AdminSummaryResponse;
 
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
-    private final AuthService authService;
-    private final UserAccountRepository userRepository;
-    private final ContactMessageRepository contactRepository;
-    private final FavoriteRepository favoriteRepository;
-    private final SubscriptionRepository subscriptionRepository;
-    private final WeightEntryRepository weightRepository;
-    private final ContactService contactService;
 
-    public AdminController(AuthService authService,
-                           UserAccountRepository userRepository,
-                           ContactMessageRepository contactRepository,
-                           FavoriteRepository favoriteRepository,
-                           SubscriptionRepository subscriptionRepository,
-                           WeightEntryRepository weightRepository,
-                           ContactService contactService) {
-        this.authService = authService;
-        this.userRepository = userRepository;
-        this.contactRepository = contactRepository;
-        this.favoriteRepository = favoriteRepository;
-        this.subscriptionRepository = subscriptionRepository;
-        this.weightRepository = weightRepository;
-        this.contactService = contactService;
+    private final AdminService adminService;
+
+    public AdminController(AdminService adminService) {
+        this.adminService = adminService;
     }
 
     @GetMapping("/summary")
-    public AdminSummaryResponse summary(@RequestHeader("Authorization") String authorizationHeader) {
-        authService.requireAdmin(authorizationHeader);
-        return new AdminSummaryResponse(
-                userRepository.count(),
-                contactRepository.count(),
-                contactRepository.countByStatus("NEW"),
-                favoriteRepository.count(),
-                subscriptionRepository.count(),
-                weightRepository.count()
-        );
+    public AdminSummaryResponse getSummary(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getSummary(authorizationHeader);
     }
 
     @GetMapping("/users")
-    public List<UserResponse> users(@RequestHeader("Authorization") String authorizationHeader) {
-        authService.requireAdmin(authorizationHeader);
-        return userRepository.findAll().stream().map(UserResponse::from).toList();
+    public List<UserResponse> getUsers(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getUsers(authorizationHeader);
     }
 
     @GetMapping("/messages")
-    public List<ContactResponse> messages(@RequestHeader("Authorization") String authorizationHeader) {
-        authService.requireAdmin(authorizationHeader);
-        return contactService.getAll();
+    public List<ContactResponse> getMessages(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getMessages(authorizationHeader);
+    }
+
+    @PutMapping("/users/{id}/disable")
+    public void disableUser(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id
+    ) {
+        adminService.disableUser(authorizationHeader, id);
+    }
+
+    @PutMapping("/users/{id}/enable")
+    public void enableUser(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id
+    ) {
+        adminService.enableUser(authorizationHeader, id);
+    }
+
+    @PutMapping("/users/{id}/make-admin")
+    public void makeAdmin(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id
+    ) {
+        adminService.makeAdmin(authorizationHeader, id);
+    }
+
+    @PutMapping("/users/{id}/make-user")
+    public void makeUser(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id
+    ) {
+        adminService.makeUser(authorizationHeader, id);
+    }
+
+    @DeleteMapping("/users/{id}")
+    public void deleteUser(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id
+    ) {
+        adminService.deleteUser(authorizationHeader, id);
+    }
+
+    @PutMapping("/messages/{id}/status")
+    public void updateMessageStatus(
+            @RequestHeader("Authorization") String authorizationHeader,
+            @PathVariable Long id,
+            @RequestParam String status
+    ) {
+        adminService.updateMessageStatus(authorizationHeader, id, status);
     }
 }

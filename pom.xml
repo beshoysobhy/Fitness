@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.shmamsa</groupId>
+    <groupId>com.fitness</groupId>
     <artifactId>fittrack-fullstack-layered</artifactId>
     <version>1.0.0</version>
     <name>FitTrack Full Stack</name>
