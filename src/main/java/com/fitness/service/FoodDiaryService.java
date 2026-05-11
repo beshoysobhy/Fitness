@@ -33,6 +33,7 @@ public class FoodDiaryService {
         this.authService = authService;
     }
 
+    @Transactional(readOnly = true)
     public List<FoodDiaryItemResponse> getByDate(String authorizationHeader, LocalDate date) {
         UserAccount user = authService.requireUser(authorizationHeader);
 

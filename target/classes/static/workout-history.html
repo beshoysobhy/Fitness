@@ -4,122 +4,35 @@
     <meta charset="UTF-8">
     <title>Workout History</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            margin: 0;
-            padding: 0;
-        }
-
-        .page {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        h1, h2 {
-            margin-top: 0;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        input, textarea, button {
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            font-size: 15px;
-        }
-
-        textarea {
-            grid-column: span 2;
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        button {
-            background: #111827;
-            color: white;
-            cursor: pointer;
-            border: none;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        .message {
-            margin-top: 12px;
-            font-weight: bold;
-        }
-
-        .success {
-            color: #15803d;
-        }
-
-        .error {
-            color: #b91c1c;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
-        }
-
-        th {
-            background: #f3f4f6;
-        }
-
-        .delete-btn {
-            background: #dc2626;
-            padding: 8px 12px;
-        }
-
-        .top-actions {
-            margin-bottom: 20px;
-        }
-
-        .top-actions a {
-            text-decoration: none;
-            color: #111827;
-            font-weight: bold;
-        }
-
-        @media (max-width: 700px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            textarea {
-                grid-column: span 1;
-            }
-
-            table {
-                font-size: 13px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/workout-history.css">
 </head>
 <body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="Home.html">
+            <img src="photo/fitnes_logo.png" alt="Logo" width="198" height="76">
+        </a>
+
+        <div class="collapse navbar-collapse show">
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="Home.html">HOME</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="userdashboard.html">DASHBOARD</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="profile.html">PROFILE</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link active" href="workout-history.html">WORKOUT HISTORY</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
 
 <div class="page">
 
@@ -129,7 +42,7 @@
 
     <div class="card">
         <h1>Workout History</h1>
-        <p>Add and track your completed workouts.</p>
+        <p >Add and track your completed workouts.</p>
     </div>
 
     <div class="card">
