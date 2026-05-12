@@ -24,13 +24,27 @@ function validateSignin() {
     return false;
 }
 
+
+
 async function signinUser(email, password) {
     try {
         const response = await FitTrackApi.login({ email, password });
         FitTrackApi.saveSession(response);
-        alert('Sign in successful!');
+
+        await Swal.fire({
+            icon: 'success',
+            title: 'Signed in successfully!',
+            timer: 1500,
+            showConfirmButton: false
+        });
+
         window.location.href = 'userdashboard.html';
+
     } catch (error) {
-        alert(error.message || 'Sign in failed');
+        Swal.fire({
+            icon: 'error',
+            title: 'Sign in failed',
+            text: error.message || 'Please try again'
+        });
     }
 }

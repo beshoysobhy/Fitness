@@ -44,11 +44,23 @@ function validateRegister() {
 
 async function registerUser(username, email, password) {
     try {
-        const response = await FitTrackApi.register({ username, email, password });
-        FitTrackApi.saveSession(response);
-        alert('Registration successful!');
-        window.location.href = 'userdashboard.html';
+        await FitTrackApi.register({ username, email, password });
+
+        await Swal.fire({
+            icon: 'success',
+            title: 'Account created!',
+            text: 'Please sign in to continue',
+            timer: 2000,
+            showConfirmButton: false
+        });
+
+        window.location.href = 'sign.html';
+
     } catch (error) {
-        alert(error.message || 'Registration failed');
+        Swal.fire({
+            icon: 'error',
+            title: 'Registration failed',
+            text: error.message || 'Try again'
+        });
     }
 }

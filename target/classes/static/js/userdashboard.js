@@ -4,6 +4,8 @@ let profileCache = {};
 let workoutProgressCache = { completed: 0, total: 7, currentStreak: 0, percentage: 0 };
 
 
+
+
 document.addEventListener('DOMContentLoaded', async function () {
     if (!FitTrackApi.getToken()) {
         window.location.href = 'sign.html';
