@@ -3,6 +3,7 @@ let weightEntriesCache = [];
 let profileCache = {};
 let workoutProgressCache = { completed: 0, total: 7, currentStreak: 0, percentage: 0 };
 
+
 document.addEventListener('DOMContentLoaded', async function () {
     if (!FitTrackApi.getToken()) {
         window.location.href = 'sign.html';
@@ -67,7 +68,13 @@ async function saveProfile() {
         }
 
         loadStats();
-        alert('Profile saved successfully!');
+    Swal.fire({
+    icon: 'success',
+    title: 'Saved!',
+    text: 'Your profile has been updated successfully',
+    showConfirmButton: false,
+    timer: 1500
+});
     } catch (error) {
         alert(error.message || 'Could not save profile');
     }
@@ -272,11 +279,23 @@ async function loadPhotos() {
     }
 }
 
+
 async function logout() {
-    if (confirm('Are you sure you want to logout?')) {
-        await FitTrackApi.logout();
-        window.location.href = 'sign.html';
-    }
+    Swal.fire({
+        title: 'Logout',
+        text: 'Are you sure you want to logout?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        confirmButtonColor: '#ff3b3b',
+        cancelButtonColor: '#444'
+    }).then(async (result) => {
+        if (result.isConfirmed) {
+            await FitTrackApi.logout();
+            window.location.href = 'sign.html';
+        }
+    });
 }
 
 function toNumberOrNull(value) {
