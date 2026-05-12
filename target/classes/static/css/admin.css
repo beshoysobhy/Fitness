@@ -56,3 +56,68 @@ body {
 .message-item small {
     color: #bbb;
 }
+
+.subscribers-table th,
+.subscribers-table td {
+    white-space: nowrap;
+}
+
+.subscribers-table tbody tr td:first-child {
+    min-width: 150px;
+}
+
+.admin-summary-card {
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.admin-summary-card:hover,
+.admin-summary-card.active {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.16), 0 12px 28px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
+}
+
+.admin-summary-card:focus {
+    outline: 2px solid #ffc107;
+    outline-offset: 3px;
+}
+
+.admin-details-table th,
+.admin-details-table td {
+    white-space: nowrap;
+}
+
+#usersDetails table {
+    table-layout: auto;
+}
+
+#usersDetails th,
+#usersDetails td {
+    vertical-align: middle;
+}
+
+#usersDetails td:nth-child(3) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    min-width: 220px;
+}
+
+#usersDetails td:last-child,
+#usersDetails th:last-child {
+    min-width: 120px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.delete-user-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.detail-flash {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.18);
+}

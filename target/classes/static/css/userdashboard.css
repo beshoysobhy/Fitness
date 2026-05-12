@@ -5,23 +5,10 @@
 }
 
 body {
-    background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3ltfGVufDB8fDB8fHww');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     color: #fff;
     min-height: 100vh;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: -1;
 }
 
 /* Navbar Styling */
@@ -30,8 +17,6 @@ body::before {
     padding: 1rem 2rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
- 
-
 
 .navbar-brand img {
     transition: transform 0.3s ease;
@@ -347,6 +332,79 @@ body::before {
 
 .btn-close {
     filter: invert(1);
+}
+
+/* Logout Popup */
+.logout-popup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+}
+
+.logout-popup.show {
+    display: flex;
+}
+
+.logout-popup-card {
+    width: min(92vw, 380px);
+    background: #ffffff;
+    color: #242424;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    border-top: 5px solid #ff6600;
+    animation: popupIn 0.22s ease-out;
+}
+
+.logout-popup-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 102, 0, 0.14);
+    color: #ff6600;
+    font-size: 2rem;
+}
+
+.logout-popup-card h2 {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.logout-popup-card p {
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.logout-popup-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.logout-popup-actions .btn {
+    min-width: 115px;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 /* Responsive Design */

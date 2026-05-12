@@ -42,7 +42,7 @@
             </ul>
             <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                <button class="btn btn-primary" onclick="logout()">LOGOUT</button>
+                <button class="btn btn-primary" id="logoutButton" type="button" onclick="logout()">LOGOUT</button>
               </li>
             </ul>
           </div>
@@ -98,6 +98,14 @@
                                 <button class="btn btn-primary w-100" onclick="saveProfile()">
                                     <i class="fas fa-save"></i> Save Profile
                                 </button>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <a href="profile.html" class="btn btn-primary w-100 mb-2">
+                                    Profile Settings
+                                </a>
+                                <a href="admin.html" id="adminPageButton" class="btn btn-primary w-100 d-none">
+                                    <i class="fas fa-shield-alt"></i> Admin Page
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -189,10 +197,7 @@
                         <a href="workout-history.html" class="btn btn-primary w-100 mt-2">
                             Workout History
                         </a>
-                        <a href="profile.html" class="btn btn-secondary w-100 mt-2">
-                            Profile Settings
-                        </a>
-                        <a href="food-diary.html" class="btn btn-success w-100 mt-2">
+                        <a href="food-diary.html" class="btn btn-primary w-100 mt-2">
                             Food Diary
                         </a>
                     </div>
@@ -260,6 +265,21 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn btn-primary" onclick="saveWeightEntry()">Save Entry</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Popup -->
+    <div class="logout-popup" id="logoutPopup" aria-hidden="true">
+        <div class="logout-popup-card">
+            <div class="logout-popup-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h2>Logout?</h2>
+            <p>Are you sure you want to end your session?</p>
+            <div class="logout-popup-actions">
+                <button type="button" class="btn btn-secondary" id="cancelLogoutButton" onclick="closeLogoutPopup()">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmLogoutButton" onclick="confirmLogout()">Logout</button>
             </div>
         </div>
     </div>

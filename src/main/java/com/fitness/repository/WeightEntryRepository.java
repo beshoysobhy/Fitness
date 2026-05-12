@@ -10,4 +10,5 @@ import com.fitness.model.WeightEntry;
 public interface WeightEntryRepository extends JpaRepository<WeightEntry, Long> {
     List<WeightEntry> findByUserIdOrderByEntryDateAsc(Long userId);
     Optional<WeightEntry> findByUserIdAndEntryDate(Long userId, LocalDate entryDate);
+    List<WeightEntry> findAllByOrderByUpdatedAtDesc();
 }
