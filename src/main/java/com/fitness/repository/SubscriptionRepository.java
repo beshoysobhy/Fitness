@@ -9,4 +9,5 @@ import com.fitness.model.Subscription;
 public interface SubscriptionRepository extends JpaRepository<Subscription, Long> {
     Optional<Subscription> findFirstByUserIdAndStatusOrderByStartedAtDesc(Long userId, String status);
     List<Subscription> findByUserIdOrderByStartedAtDesc(Long userId);
+    List<Subscription> findAllByOrderByStartedAtDesc();
 }

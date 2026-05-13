@@ -175,6 +175,22 @@ const FitTrackApi = {
         return this.request('/admin/messages');
     },
 
+    adminSubscriptions() {
+        return this.request('/admin/subscriptions');
+    },
+
+    adminFavorites() {
+        return this.request('/admin/favorites');
+    },
+
+    adminWeightEntries() {
+        return this.request('/admin/weight-entries');
+    },
+
+    adminDeleteUser(userId) {
+        return this.request(`/admin/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+    },
+
     calculateCalories(food, grams) {
         return this.request(`/calories/calculate?food=${encodeURIComponent(food)}&grams=${encodeURIComponent(grams)}`);
     }

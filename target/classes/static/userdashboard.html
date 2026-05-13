@@ -12,20 +12,14 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
-         <a class="navbar-brand" href="Home.html">
-    <img 
-        src="photo/fitnes_logo.png"
-        alt="Logo"
-        width="198"
-        height="76"
-        style="filter: brightness(0) invert(1);"
-    >
-</a>
+          <a class="navbar-brand" href="Home.html">
+            <img src="photo/fitnes_logo.png" alt="Logo" width="198" height="76">
+          </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mx-auto fw-semibold" style="margin-left: 150px;"  >
+            <ul class="navbar-nav mx-auto fw-semibold" style="margin-left: 150px;">
               <li class="nav-item mx-2">
                 <a class="nav-link" href="Home.html">HOME</a>
               </li>
@@ -48,7 +42,7 @@
             </ul>
             <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                <button class="btn btn-primary" onclick="logout()">LOGOUT</button>
+                <button class="btn btn-primary" id="logoutButton" type="button" onclick="logout()">LOGOUT</button>
               </li>
             </ul>
           </div>
@@ -101,14 +95,17 @@
                                 <input type="number" class="form-control" id="calorieGoal" placeholder="2000">
                             </div>
                             <div class="col-12">
-                                <button class="btn btn-secondary w-100 mt-2" onclick="saveProfile()">
+                                <button class="btn btn-primary w-100" onclick="saveProfile()">
                                     <i class="fas fa-save"></i> Save Profile
-                                    </button>
-                                         <a href="profile.html" class="btn btn-secondary w-100 mt-2">
-                            Profile Settings
-                        </a>
-                                
-                            
+                                </button>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <a href="profile.html" class="btn btn-primary w-100 mb-2">
+                                    Profile Settings
+                                </a>
+                                <a href="admin.html" id="adminPageButton" class="btn btn-primary w-100 d-none">
+                                    <i class="fas fa-shield-alt"></i> Admin Page
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -200,7 +197,6 @@
                         <a href="workout-history.html" class="btn btn-primary w-100 mt-2">
                             Workout History
                         </a>
-                       
                         <a href="food-diary.html" class="btn btn-primary w-100 mt-2">
                             Food Diary
                         </a>
@@ -273,14 +269,25 @@
         </div>
     </div>
 
+    <!-- Logout Confirmation Popup -->
+    <div class="logout-popup" id="logoutPopup" aria-hidden="true">
+        <div class="logout-popup-card">
+            <div class="logout-popup-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h2>Logout?</h2>
+            <p>Are you sure you want to end your session?</p>
+            <div class="logout-popup-actions">
+                <button type="button" class="btn btn-secondary" id="cancelLogoutButton" onclick="closeLogoutPopup()">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmLogoutButton" onclick="confirmLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
     <script src="js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script src="js/api.js"></script>
-<script src="js/auth-guard.js"></script>
-<script src="js/userdashboard.js"></script>
-   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/userdashboard.js"></script>
 </body>
 </html>

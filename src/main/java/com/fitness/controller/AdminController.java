@@ -1,6 +1,9 @@
 package com.fitness.controller;
 
+import com.fitness.dto.AdminFavoriteResponse;
 import com.fitness.dto.AdminSummaryResponse;
+import com.fitness.dto.AdminSubscriptionResponse;
+import com.fitness.dto.AdminWeightEntryResponse;
 import com.fitness.dto.ContactResponse;
 import com.fitness.dto.UserResponse;
 import com.fitness.service.AdminService;
@@ -37,6 +40,28 @@ public class AdminController {
             @RequestHeader("Authorization") String authorizationHeader
     ) {
         return adminService.getMessages(authorizationHeader);
+    }
+
+    @GetMapping("/subscriptions")
+    public List<AdminSubscriptionResponse> getSubscriptions(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getSubscriptions(authorizationHeader);
+    }
+
+
+    @GetMapping("/favorites")
+    public List<AdminFavoriteResponse> getFavorites(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getFavorites(authorizationHeader);
+    }
+
+    @GetMapping("/weight-entries")
+    public List<AdminWeightEntryResponse> getWeightEntries(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+        return adminService.getWeightEntries(authorizationHeader);
     }
 
     @PutMapping("/users/{id}/disable")

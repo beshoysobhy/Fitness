@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     document.getElementById('weightDate').valueAsDate = new Date();
     setupPhotoHandlers();
+    setupLogoutPopup();
 
     try {
         await loadUserData();
@@ -29,12 +30,45 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 });
 
+function setupLogoutPopup() {
+    const popup = document.getElementById('logoutPopup');
+    const cancelLogoutButton = document.getElementById('cancelLogoutButton');
+    const confirmLogoutButton = document.getElementById('confirmLogoutButton');
+
+    if (cancelLogoutButton) {
+        cancelLogoutButton.addEventListener('click', closeLogoutPopup);
+    }
+
+    if (confirmLogoutButton) {
+        confirmLogoutButton.addEventListener('click', confirmLogout);
+    }
+
+    if (!popup) return;
+
+    popup.addEventListener('click', function (event) {
+        if (event.target === popup) {
+            closeLogoutPopup();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && popup.classList.contains('show')) {
+            closeLogoutPopup();
+        }
+    });
+}
+
 async function loadUserData() {
     const user = await FitTrackApi.me();
     localStorage.setItem('userName', user.username);
     localStorage.setItem('userEmail', user.email);
     localStorage.setItem('userRole', user.role);
     document.getElementById('userName').textContent = user.username || 'User';
+
+    const adminPageButton = document.getElementById('adminPageButton');
+    if (adminPageButton) {
+        adminPageButton.classList.toggle('d-none', user.role !== 'ADMIN');
+    }
 }
 
 async function loadProfile() {
@@ -273,11 +307,34 @@ async function loadPhotos() {
 }
 
 async function logout() {
-    if (confirm('Are you sure you want to logout?')) {
-        await FitTrackApi.logout();
-        window.location.href = 'sign.html';
+    const popup = document.getElementById('logoutPopup');
+    if (!popup) {
+        if (confirm('Are you sure you want to logout?')) {
+            await confirmLogout();
+        }
+        return;
     }
+
+    popup.classList.add('show');
+    popup.setAttribute('aria-hidden', 'false');
 }
+
+function closeLogoutPopup() {
+    const popup = document.getElementById('logoutPopup');
+    if (!popup) return;
+
+    popup.classList.remove('show');
+    popup.setAttribute('aria-hidden', 'true');
+}
+
+async function confirmLogout() {
+    await FitTrackApi.logout();
+    window.location.href = 'sign.html';
+}
+
+window.logout = logout;
+window.closeLogoutPopup = closeLogoutPopup;
+window.confirmLogout = confirmLogout;
 
 function toNumberOrNull(value) {
     if (value === null || value === undefined || value === '') return null;
