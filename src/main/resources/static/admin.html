@@ -25,8 +25,8 @@
         <div class="row g-3 mb-4" id="summaryCards"></div>
 
         <div class="row g-4">
-            <div class="col-lg-5">
-                <div class="admin-card">
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="usersDetails">
                     <h4 class="text-warning mb-3"><i class="fas fa-users"></i> Users</h4>
                     <div class="table-responsive">
                         <table class="table table-dark table-hover align-middle">
@@ -36,6 +36,7 @@
                                 <th>Username</th>
                                 <th>Email</th>
                                 <th>Role</th>
+                                <th>Action</th>
                             </tr>
                             </thead>
                             <tbody id="usersTable"></tbody>
@@ -44,18 +45,91 @@
                 </div>
             </div>
 
-            <div class="col-lg-7">
-                <div class="admin-card">
-                    <h4 class="text-warning mb-3"><i class="fas fa-envelope"></i> Contact Messages</h4>
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="messagesDetails">
+                    <h4 class="text-warning mb-3" id="messagesTitle"><i class="fas fa-envelope"></i> Contact Messages</h4>
                     <div id="messagesList" class="messages-list"></div>
                 </div>
             </div>
+
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="subscriptionsDetails">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h4 class="text-warning mb-0"><i class="fas fa-credit-card"></i> Subscribers</h4>
+                        <span class="badge bg-warning text-dark" id="subscribersCount">0 subscriptions</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle subscribers-table">
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Package</th>
+                                <th>Price</th>
+                                <th>Billing</th>
+                                <th>Status</th>
+                                <th>Started At</th>
+                            </tr>
+                            </thead>
+                            <tbody id="subscriptionsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="favoritesDetails">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h4 class="text-warning mb-0"><i class="fas fa-heart"></i> Favorites</h4>
+                        <span class="badge bg-warning text-dark" id="favoritesCount">0 favorites</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle admin-details-table">
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>URL</th>
+                                <th>Created At</th>
+                            </tr>
+                            </thead>
+                            <tbody id="favoritesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="weightEntriesDetails">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h4 class="text-warning mb-0"><i class="fas fa-chart-line"></i> Weight Entries</h4>
+                        <span class="badge bg-warning text-dark" id="weightEntriesCount">0 entries</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle admin-details-table">
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Date</th>
+                                <th>Weight</th>
+                                <th>Updated At</th>
+                            </tr>
+                            </thead>
+                            <tbody id="weightEntriesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
 
-<script src="js/api.js"></script>
+<script src="js/api.js?v=admin-payment-4"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/admin-page.js"></script>
+<script src="js/admin-page.js?v=admin-payment-4"></script>
 </body>
 </html>

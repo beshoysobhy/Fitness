@@ -1,6 +1,9 @@
 package com.fitness.service;
 
+import com.fitness.dto.AdminFavoriteResponse;
 import com.fitness.dto.AdminSummaryResponse;
+import com.fitness.dto.AdminSubscriptionResponse;
+import com.fitness.dto.AdminWeightEntryResponse;
 import com.fitness.dto.ContactResponse;
 import com.fitness.dto.UserResponse;
 import com.fitness.exception.ApiException;
@@ -46,7 +49,7 @@ public class AdminService {
     public AdminSummaryResponse getSummary(String authorizationHeader) {
         authService.requireAdmin(authorizationHeader);
 
-        long usersCount = userRepository.count();
+        long usersCount = userRepository.countByActiveTrue();
         long contactMessagesCount = contactMessageRepository.count();
         long newContactMessagesCount = contactMessageRepository.countByStatus("NEW");
         long favoritesCount = favoriteRepository.count();
@@ -66,7 +69,7 @@ public class AdminService {
     public List<UserResponse> getUsers(String authorizationHeader) {
         authService.requireAdmin(authorizationHeader);
 
-        return userRepository.findAll()
+        return userRepository.findByActiveTrueOrderByIdAsc()
                 .stream()
                 .map(UserResponse::from)
                 .toList();
@@ -78,6 +81,37 @@ public class AdminService {
         return contactMessageRepository.findAll()
                 .stream()
                 .map(ContactResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<AdminSubscriptionResponse> getSubscriptions(String authorizationHeader) {
+        authService.requireAdmin(authorizationHeader);
+
+        return subscriptionRepository.findAllByOrderByStartedAtDesc()
+                .stream()
+                .map(AdminSubscriptionResponse::from)
+                .toList();
+    }
+
+
+    @Transactional(readOnly = true)
+    public List<AdminFavoriteResponse> getFavorites(String authorizationHeader) {
+        authService.requireAdmin(authorizationHeader);
+
+        return favoriteRepository.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .map(AdminFavoriteResponse::from)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<AdminWeightEntryResponse> getWeightEntries(String authorizationHeader) {
+        authService.requireAdmin(authorizationHeader);
+
+        return weightEntryRepository.findAllByOrderByUpdatedAtDesc()
+                .stream()
+                .map(AdminWeightEntryResponse::from)
                 .toList();
     }
 
