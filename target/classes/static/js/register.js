@@ -54,7 +54,7 @@ async function registerUser(username, email, password) {
             showConfirmButton: false
         });
 
-        window.location.href = 'sign.html';
+        window.location.href = '';
 
     } catch (error) {
         Swal.fire({

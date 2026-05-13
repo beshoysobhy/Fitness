@@ -38,23 +38,38 @@
             box-sizing: border-box;
         }
 
- .register-btn {
-    background-color: #ff7a00;   /* orange */
-    color: white;                /* white text */
-    border: none;
-    padding: 12px;
+.register-btn {
     width: 100%;
+    background: #e8742b;
+    color: white;
+    border: none;
+    padding: 14px;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 500;
     cursor: pointer;
-    transition: 0.3s ease;
+    margin-top: 15px;
 }
 
 .register-btn:hover {
-    background-color: #e86f00;
-    transform: scale(1.03);
+    background: #d9651f;
+    
 }
 
-.register-btn:active {
-    transform: scale(0.98);
+
+.link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+    color: black;
+}
+
+.link a {
+    color: #e8742b;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.link a:hover {
+    color: #ff944d;
 }
