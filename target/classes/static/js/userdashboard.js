@@ -147,15 +147,28 @@ function updateCircularProgress(percentage) {
     circle.style.strokeDashoffset = offset;
 }
 
-async function markWorkoutComplete() {
-    try {
-        workoutProgressCache = await FitTrackApi.completeWorkout();
-        loadStats();
-        alert(workoutProgressCache.message || 'Workout marked as complete! Keep going! 💪');
-    } catch (error) {
-        alert(error.message || 'Could not update workout progress');
-    }
+function showWorkoutPopup() {
+    const popup = document.getElementById("workoutPopup");
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 2000);
 }
+
+window.markWorkoutComplete = function () {
+    try {
+        console.log("Workout button clicked");
+
+    
+
+        showWorkoutPopup();
+
+    } catch (error) {
+        console.error(error);
+    }
+};
+
 
 function initializeWeightChart() {
     const ctx = document.getElementById('weightChart').getContext('2d');
