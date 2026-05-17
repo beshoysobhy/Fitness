@@ -46,9 +46,9 @@ async function registerUser(username, email, password) {
     try {
         const response = await FitTrackApi.register({ username, email, password });
         FitTrackApi.saveSession(response);
-        alert('Registration successful!');
+        FitTrackUI.toast('Registration successful!', 'success');
         window.location.href = 'userdashboard.html';
     } catch (error) {
-        alert(error.message || 'Registration failed');
+        FitTrackUI.toast(error.message || 'Registration failed', 'error', 5000);
     }
 }

@@ -7,6 +7,55 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./css/admin.css">
+    <style>
+        html.admin-auth-checking body {
+            visibility: hidden;
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('admin-auth-checking');
+        (function () {
+            const token = localStorage.getItem('fittrackToken');
+
+            function redirectToAdminLogin(message) {
+                localStorage.setItem('fittrackAuthNotice', message);
+                localStorage.setItem('fittrackRedirectAfterLogin', 'admin.html');
+                window.location.replace('sign.html');
+            }
+
+            if (!token) {
+                redirectToAdminLogin('Please sign in with an admin account first.');
+                return;
+            }
+
+            fetch('/api/auth/me', {
+                headers: {
+                    Authorization: 'Bearer ' + token
+                }
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Invalid session');
+                    }
+                    return response.json();
+                })
+                .then(user => {
+                    if (!user || user.role !== 'ADMIN') {
+                        redirectToAdminLogin('Admin account required. Please sign in using the admin account.');
+                        return;
+                    }
+                    document.documentElement.classList.remove('admin-auth-checking');
+                })
+                .catch(() => {
+                    localStorage.removeItem('fittrackToken');
+                    localStorage.removeItem('registered');
+                    localStorage.removeItem('userName');
+                    localStorage.removeItem('userEmail');
+                    localStorage.removeItem('userRole');
+                    redirectToAdminLogin('Your session expired. Please sign in with an admin account.');
+                });
+        })();
+    </script>
 </head>
 <body>
 <div class="background"></div>
@@ -128,8 +177,8 @@
     </div>
 </div>
 
-<script src="js/api.js?v=admin-payment-4"></script>
+<script src="js/api.js?v=admin-auth-popups-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/admin-page.js?v=admin-payment-4"></script>
+<script src="js/admin-page.js?v=admin-auth-popups-1"></script>
 </body>
 </html>

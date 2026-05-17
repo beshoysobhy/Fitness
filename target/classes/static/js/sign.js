@@ -24,27 +24,35 @@ function validateSignin() {
     return false;
 }
 
-
-
 async function signinUser(email, password) {
     try {
         const response = await FitTrackApi.login({ email, password });
         FitTrackApi.saveSession(response);
+        FitTrackUI.toast('Sign in successful!', 'success');
 
-        await Swal.fire({
-            icon: 'success',
-            title: 'Signed in successfully!',
-            timer: 1500,
-            showConfirmButton: false
-        });
+        const requestedRedirect = localStorage.getItem('fittrackRedirectAfterLogin');
+        localStorage.removeItem('fittrackRedirectAfterLogin');
+
+        if (requestedRedirect === 'admin.html' && response.user.role === 'ADMIN') {
+            window.location.href = 'admin.html';
+            return;
+        }
+
+        if (requestedRedirect === 'admin.html' && response.user.role !== 'ADMIN') {
+            FitTrackUI.toast('This is not an admin account. Opening the normal dashboard instead.', 'warning', 4500);
+        }
 
         window.location.href = 'userdashboard.html';
-
     } catch (error) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Sign in failed',
-            text: error.message || 'Please try again'
-        });
+        FitTrackUI.toast(error.message || 'Sign in failed', 'error', 5000);
     }
 }
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const notice = localStorage.getItem('fittrackAuthNotice');
+    if (notice) {
+        localStorage.removeItem('fittrackAuthNotice');
+        FitTrackUI.toast(notice, 'warning', 5000);
+    }
+});

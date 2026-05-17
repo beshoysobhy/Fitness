@@ -28,8 +28,9 @@ async function loadAdminDashboard() {
         adminCurrentUser = await FitTrackApi.me();
 
         if (adminCurrentUser.role !== 'ADMIN') {
-            alert('Admin only page');
-            window.location.href = 'Home.html';
+            FitTrackApi.clearSession();
+            await FitTrackUI.alert('Admin account required. Please sign in using the admin account.', 'warning');
+            window.location.href = 'sign.html';
             return;
         }
 
@@ -273,9 +274,17 @@ function renderWeightEntries(weightEntries) {
 }
 
 async function deleteUser(userId) {
-    if (!confirm('Delete this account? The account will be disabled and hidden from the users list.')) {
-        return;
-    }
+    const confirmed = await FitTrackUI.confirm(
+        'Delete this account? The account will be disabled and hidden from the users list.',
+        {
+            title: 'Delete account',
+            confirmText: 'Delete',
+            cancelText: 'Cancel',
+            type: 'warning',
+            danger: true
+        }
+    );
+    if (!confirmed) return;
 
     try {
         await FitTrackApi.adminDeleteUser(userId);
@@ -299,7 +308,7 @@ async function deleteUser(userId) {
         openAdminDetails('users', false);
         showAdminSuccess('Account deleted successfully.');
     } catch (error) {
-        alert(error.message || 'Could not delete account');
+        FitTrackUI.toast(error.message || 'Could not delete account', 'error');
     }
 }
 
@@ -309,6 +318,7 @@ function showAdminAlert(message) {
     alert.classList.remove('d-none');
     alert.classList.remove('alert-success');
     alert.classList.add('alert-danger');
+    FitTrackUI.toast(message, 'error', 5000);
 }
 
 function showAdminSuccess(message) {
@@ -316,6 +326,7 @@ function showAdminSuccess(message) {
     alert.textContent = message;
     alert.classList.remove('d-none', 'alert-danger');
     alert.classList.add('alert-success');
+    FitTrackUI.toast(message, 'success');
 
     setTimeout(() => {
         alert.classList.add('d-none');

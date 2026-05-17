@@ -42,11 +42,13 @@ async function apiRequest(url, options = {}) {
         throw new Error(message);
     }
 
-    if (response.status === 204) {
+    const text = await response.text();
+    if (!text) {
         return null;
     }
 
-    return response.json();
+    const contentType = response.headers.get("content-type") || "";
+    return contentType.includes("application/json") ? JSON.parse(text) : text;
 }
 
 workoutForm.addEventListener("submit", async function (event) {
@@ -134,7 +136,13 @@ async function loadWorkoutLogs() {
 }
 
 async function deleteWorkoutLog(id) {
-    const confirmed = confirm("Are you sure you want to delete this workout?");
+    const confirmed = await FitTrackUI.confirm("Are you sure you want to delete this workout?", {
+        title: "Delete workout",
+        confirmText: "Delete",
+        cancelText: "Cancel",
+        type: "warning",
+        danger: true
+    });
     if (!confirmed) return;
 
     try {
@@ -142,10 +150,11 @@ async function deleteWorkoutLog(id) {
             method: "DELETE"
         });
 
+        FitTrackUI.toast("Workout deleted successfully", "success");
         await loadWorkoutLogs();
 
     } catch (error) {
-        alert(error.message);
+        FitTrackUI.toast(error.message, 'error');
     }
 }
 

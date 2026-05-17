@@ -18,8 +18,35 @@ body {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
+.navbar-brand,
+.navbar-brand span,
+.navbar-brand strong {
+    color: #ffffff !important;
+}
+
 .navbar-brand img {
+    filter: none;
     transition: transform 0.3s ease;
+}
+
+.dashboard-brand {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-brand::after {
+    content: 'FITNESS';
+    position: absolute;
+    left: 67px;
+    top: 18px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 1px #ffffff, 0 0 2px #ffffff;
 }
 
 .navbar-brand img:hover {

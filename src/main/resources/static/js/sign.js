@@ -28,9 +28,31 @@ async function signinUser(email, password) {
     try {
         const response = await FitTrackApi.login({ email, password });
         FitTrackApi.saveSession(response);
-        alert('Sign in successful!');
+        FitTrackUI.toast('Sign in successful!', 'success');
+
+        const requestedRedirect = localStorage.getItem('fittrackRedirectAfterLogin');
+        localStorage.removeItem('fittrackRedirectAfterLogin');
+
+        if (requestedRedirect === 'admin.html' && response.user.role === 'ADMIN') {
+            window.location.href = 'admin.html';
+            return;
+        }
+
+        if (requestedRedirect === 'admin.html' && response.user.role !== 'ADMIN') {
+            FitTrackUI.toast('This is not an admin account. Opening the normal dashboard instead.', 'warning', 4500);
+        }
+
         window.location.href = 'userdashboard.html';
     } catch (error) {
-        alert(error.message || 'Sign in failed');
+        FitTrackUI.toast(error.message || 'Sign in failed', 'error', 5000);
     }
 }
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const notice = localStorage.getItem('fittrackAuthNotice');
+    if (notice) {
+        localStorage.removeItem('fittrackAuthNotice');
+        FitTrackUI.toast(notice, 'warning', 5000);
+    }
+});

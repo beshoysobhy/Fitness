@@ -18,17 +18,40 @@ body {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
+.navbar-brand,
+.navbar-brand span,
+.navbar-brand strong {
+    color: #ffffff !important;
+}
+
 .navbar-brand img {
+    filter: none;
     transition: transform 0.3s ease;
-      filter: brightness(0) invert(1);
+}
+
+.dashboard-brand {
+    position: relative;
+    display: inline-block;
+}
+
+.dashboard-brand::after {
+    content: 'FITNESS';
+    position: absolute;
+    left: 67px;
+    top: 18px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 1px #ffffff, 0 0 2px #ffffff;
 }
 
 .navbar-brand img:hover {
     transform: scale(1.05);
-    
-  
 }
-
 
 .navbar-nav .nav-link {
     color: #fff !important;
@@ -336,36 +359,6 @@ body {
 
 .btn-close {
     filter: invert(1);
-}
-.popup {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-
-.popup.show {
-    display: flex;
-}
-
-.popup-content {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    width: 250px;
-}
-
-.icon.success {
-    font-size: 40px;
-    color: green;
-    margin-bottom: 10px;
 }
 
 /* Logout Popup */

@@ -192,7 +192,13 @@ passwordForm.addEventListener("submit", async function (event) {
 deleteAccountBtn.addEventListener("click", async function () {
     clearMessage("deleteMessage");
 
-    const confirmed = confirm("Are you sure you want to delete your account?");
+    const confirmed = await FitTrackUI.confirm("Are you sure you want to delete your account?", {
+        title: "Delete account",
+        confirmText: "Delete",
+        cancelText: "Cancel",
+        type: "warning",
+        danger: true
+    });
     if (!confirmed) return;
 
     try {
@@ -201,7 +207,7 @@ deleteAccountBtn.addEventListener("click", async function () {
         });
 
         localStorage.removeItem("fittrackToken");
-        alert("Your account has been disabled.");
+        await FitTrackUI.alert("Your account has been disabled.", "success");
         window.location.href = "Home.html";
 
     } catch (error) {

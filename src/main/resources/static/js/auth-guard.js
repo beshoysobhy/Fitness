@@ -7,7 +7,7 @@
     }
 
     fetch("/api/auth/me", {
-        headers: {
+        headers: {  
             "Authorization": "Bearer " + token
         }
     })

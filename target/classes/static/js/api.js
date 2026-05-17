@@ -75,15 +75,15 @@ const FitTrackApi = {
             headers
         });
 
-        if (response.status === 204) {
-            return null;
-        }
-
         const contentType = response.headers.get('content-type') || '';
-        const data = contentType.includes('application/json') ? await response.json() : await response.text();
+        const text = await response.text();
+        const data = text && contentType.includes('application/json') ? JSON.parse(text) : text;
 
         if (!response.ok) {
-            const message = data && data.message ? data.message : `Request failed with status ${response.status}`;
+            let message = data && data.message ? data.message : `Request failed with status ${response.status}`;
+            if (data && Array.isArray(data.details) && data.details.length > 0) {
+                message = data.details.join('\n');
+            }
             throw new Error(message);
         }
         return data;
@@ -258,6 +258,324 @@ const FitTrackFavorites = {
             this.setHeartFilled(heartElement, favorites.includes((url || '').split('/').pop()));
         });
     }
+};
+
+
+const FitTrackUI = (() => {
+    const nativeAlert = window.alert ? window.alert.bind(window) : null;
+
+    function ensureStyles() {
+        if (document.getElementById('fittrack-ui-styles')) return;
+
+        const style = document.createElement('style');
+        style.id = 'fittrack-ui-styles';
+        style.textContent = `
+            .fittrack-toast-container {
+                position: fixed;
+                top: 22px;
+                right: 22px;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                pointer-events: none;
+            }
+
+            .fittrack-toast {
+                width: min(360px, calc(100vw - 32px));
+                background: rgba(17, 24, 39, 0.96);
+                color: #fff;
+                border-radius: 16px;
+                padding: 14px 16px;
+                box-shadow: 0 16px 45px rgba(0, 0, 0, 0.35);
+                border-left: 5px solid #ff6600;
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                transform: translateX(120%);
+                opacity: 0;
+                transition: transform 0.25s ease, opacity 0.25s ease;
+                pointer-events: auto;
+                white-space: pre-line;
+            }
+
+            .fittrack-toast.show {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .fittrack-toast.success { border-left-color: #22c55e; }
+            .fittrack-toast.error { border-left-color: #ef4444; }
+            .fittrack-toast.warning { border-left-color: #f59e0b; }
+            .fittrack-toast.info { border-left-color: #3b82f6; }
+
+            .fittrack-toast-icon {
+                width: 32px;
+                height: 32px;
+                min-width: 32px;
+                border-radius: 50%;
+                background: rgba(255, 102, 0, 0.16);
+                color: #ff6600;
+                display: grid;
+                place-items: center;
+                font-weight: 800;
+            }
+
+            .fittrack-toast.success .fittrack-toast-icon { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+            .fittrack-toast.error .fittrack-toast-icon { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+            .fittrack-toast.warning .fittrack-toast-icon { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+            .fittrack-toast.info .fittrack-toast-icon { background: rgba(59, 130, 246, 0.16); color: #3b82f6; }
+
+            .fittrack-toast-message {
+                line-height: 1.45;
+                font-size: 0.95rem;
+            }
+
+            .fittrack-modal-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 99998;
+                background: rgba(0, 0, 0, 0.68);
+                backdrop-filter: blur(5px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 18px;
+                opacity: 0;
+                transition: opacity 0.2s ease;
+            }
+
+            .fittrack-modal-backdrop.show {
+                opacity: 1;
+            }
+
+            .fittrack-modal-card {
+                width: min(430px, 100%);
+                background: #ffffff;
+                color: #1f2937;
+                border-radius: 22px;
+                padding: 26px;
+                text-align: center;
+                box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+                transform: translateY(16px) scale(0.96);
+                transition: transform 0.2s ease;
+            }
+
+            .fittrack-modal-backdrop.show .fittrack-modal-card {
+                transform: translateY(0) scale(1);
+            }
+
+            .fittrack-modal-icon {
+                width: 70px;
+                height: 70px;
+                margin: 0 auto 14px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-size: 2rem;
+                font-weight: 900;
+                background: rgba(255, 102, 0, 0.14);
+                color: #ff6600;
+            }
+
+            .fittrack-modal-card.success .fittrack-modal-icon { background: rgba(34, 197, 94, 0.14); color: #16a34a; }
+            .fittrack-modal-card.error .fittrack-modal-icon { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
+            .fittrack-modal-card.warning .fittrack-modal-icon { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+            .fittrack-modal-card.info .fittrack-modal-icon { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
+
+            .fittrack-modal-title {
+                font-size: 1.35rem;
+                font-weight: 800;
+                margin-bottom: 8px;
+            }
+
+            .fittrack-modal-message {
+                color: #4b5563;
+                line-height: 1.55;
+                white-space: pre-line;
+                margin-bottom: 22px;
+            }
+
+            .fittrack-modal-actions {
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .fittrack-modal-btn {
+                border: none;
+                border-radius: 999px;
+                padding: 10px 24px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+                min-width: 110px;
+            }
+
+            .fittrack-modal-btn:hover {
+                transform: translateY(-1px);
+            }
+
+            .fittrack-modal-btn.primary {
+                background: linear-gradient(135deg, #ff6600, #ff8533);
+                color: white;
+                box-shadow: 0 8px 18px rgba(255, 102, 0, 0.28);
+            }
+
+            .fittrack-modal-btn.danger {
+                background: linear-gradient(135deg, #dc2626, #ef4444);
+                color: white;
+                box-shadow: 0 8px 18px rgba(239, 68, 68, 0.24);
+            }
+
+            .fittrack-modal-btn.secondary {
+                background: #e5e7eb;
+                color: #374151;
+            }
+
+            @media (max-width: 576px) {
+                .fittrack-toast-container {
+                    right: 12px;
+                    left: 12px;
+                    top: 12px;
+                }
+
+                .fittrack-toast {
+                    width: 100%;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function getIcon(type) {
+        if (type === 'success') return '✓';
+        if (type === 'error') return '!';
+        if (type === 'warning') return '!';
+        return 'i';
+    }
+
+    function normalizeType(type) {
+        return ['success', 'error', 'warning', 'info'].includes(type) ? type : 'info';
+    }
+
+    function ensureToastContainer() {
+        ensureStyles();
+        let container = document.getElementById('fittrackToastContainer');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'fittrackToastContainer';
+            container.className = 'fittrack-toast-container';
+            document.body.appendChild(container);
+        }
+        return container;
+    }
+
+    function toast(message, type = 'info', duration = 3200) {
+        if (!document.body) {
+            if (nativeAlert) nativeAlert(message);
+            return;
+        }
+
+        const normalizedType = normalizeType(type);
+        const container = ensureToastContainer();
+        const toastElement = document.createElement('div');
+        toastElement.className = `fittrack-toast ${normalizedType}`;
+        toastElement.innerHTML = `
+            <div class="fittrack-toast-icon">${getIcon(normalizedType)}</div>
+            <div class="fittrack-toast-message">${escapeUiHtml(message)}</div>
+        `;
+        container.appendChild(toastElement);
+        requestAnimationFrame(() => toastElement.classList.add('show'));
+
+        setTimeout(() => {
+            toastElement.classList.remove('show');
+            setTimeout(() => toastElement.remove(), 260);
+        }, duration);
+    }
+
+    function modal({ title = 'FitTrack', message = '', type = 'info', confirmText = 'OK', cancelText = null, danger = false } = {}) {
+        if (!document.body) {
+            if (nativeAlert) nativeAlert(message || title);
+            return Promise.resolve(true);
+        }
+
+        ensureStyles();
+        const normalizedType = normalizeType(type);
+        const backdrop = document.createElement('div');
+        backdrop.className = 'fittrack-modal-backdrop';
+        backdrop.innerHTML = `
+            <div class="fittrack-modal-card ${normalizedType}" role="dialog" aria-modal="true">
+                <div class="fittrack-modal-icon">${getIcon(normalizedType)}</div>
+                <div class="fittrack-modal-title">${escapeUiHtml(title)}</div>
+                <div class="fittrack-modal-message">${escapeUiHtml(message)}</div>
+                <div class="fittrack-modal-actions">
+                    ${cancelText ? `<button type="button" class="fittrack-modal-btn secondary" data-action="cancel">${escapeUiHtml(cancelText)}</button>` : ''}
+                    <button type="button" class="fittrack-modal-btn ${danger ? 'danger' : 'primary'}" data-action="confirm">${escapeUiHtml(confirmText)}</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(backdrop);
+        requestAnimationFrame(() => backdrop.classList.add('show'));
+
+        return new Promise(resolve => {
+            const keyHandler = event => {
+                if (event.key === 'Escape' && cancelText) {
+                    close(false);
+                }
+            };
+
+            function close(result) {
+                document.removeEventListener('keydown', keyHandler);
+                backdrop.classList.remove('show');
+                setTimeout(() => backdrop.remove(), 220);
+                resolve(result);
+            }
+
+            backdrop.addEventListener('click', event => {
+                if (event.target === backdrop && cancelText) close(false);
+            });
+
+            backdrop.querySelector('[data-action="confirm"]').addEventListener('click', () => close(true));
+            const cancelButton = backdrop.querySelector('[data-action="cancel"]');
+            if (cancelButton) cancelButton.addEventListener('click', () => close(false));
+
+            document.addEventListener('keydown', keyHandler);
+        });
+    }
+
+    function escapeUiHtml(value) {
+        return String(value || '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    return {
+        toast,
+        alert(message, type = 'info', title) {
+            return modal({ title: title || (type === 'success' ? 'Success' : type === 'error' ? 'Error' : type === 'warning' ? 'Attention' : 'Message'), message, type });
+        },
+        confirm(message, options = {}) {
+            return modal({
+                title: options.title || 'Are you sure?',
+                message,
+                type: options.type || 'warning',
+                confirmText: options.confirmText || 'Yes',
+                cancelText: options.cancelText || 'Cancel',
+                danger: Boolean(options.danger)
+            });
+        }
+    };
+})();
+
+window.FitTrackUI = FitTrackUI;
+window.alert = function (message) {
+    return FitTrackUI.alert(message, 'info');
 };
 
 function updateNavbarAuthState() {

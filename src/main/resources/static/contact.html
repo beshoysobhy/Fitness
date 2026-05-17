@@ -4,110 +4,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - FitLife Gym</title>
-    
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
-  <link rel="stylesheet" href="css/contact.css">
+
+    <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
+<!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg bg-white shadow-sm py-2 ">
-  <div class="container-fluid">
-    
-    <a class="navbar-brand d-flex align-items-center" href="Home.html">
-      <img src="photo/fitnes_logo.png" alt="Logo" width="140" class="me-2">
-      </a>
- 
-    
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav mx-auto fw-semibold" style="margin-left: 150px;">
+    <div class="container-fluid">
 
-        <li class="nav-item mx-2">
-          <a class="nav-link active"  href="Home.html"> HOME</a>
-        </li>
+        <a class="navbar-brand d-flex align-items-center" href="Home.html">
+            <img src="photo/fitnes_logo.png" alt="Logo" width="140" class="me-2">
+        </a>
 
-       
-        <li class="nav-item mx-2">
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto fw-semibold" style="margin-left: 150px;">
+
+                <li class="nav-item mx-2">
+                    <a class="nav-link active"  href="Home.html"> HOME</a>
+                </li>
+
+
+                <li class="nav-item mx-2">
                     <a class="nav-link active" href="calc.html">
-                         CALORIAS CALCULATOR
+                        CALORIAS CALCULATOR
                     </a>
                 </li>
 
-        <li class="nav-item mx-2">
-          <a class="nav-link active"  href="contact.html"> CONTACT</a>
-        </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link active"  href="contact.html"> CONTACT</a>
+                </li>
 
-        <li class="nav-item mx-2">
-          <a class="nav-link active" href="favorites.html">
-            <i class="fas fa-heart"></i> FAVORITES
-          </a>
-        </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link active" href="favorites.html">
+                        <i class="fas fa-heart"></i> FAVORITES
+                    </a>
+                </li>
 
-      </ul>
+            </ul>
 
-      <ul class="navbar-nav ms-auto">
-         <li class="nav-item">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
                     <a class="btn btn-primary" href="register.html">
                         REGISTER
                     </a>
                 </li>
-      </ul>
+            </ul>
+        </div>
     </div>
 </nav>
 
 
 
 
-    <header>
-        <h1>Contact Us</h1>
-        <p >We're here to help! Get in touch with FitLife Gym</p>
-    </header>
+<header>
+    <h1>Contact Us</h1>
+    <p >We're here to help! Get in touch with FitLife Gym</p>
+</header>
 
-      <!-- NAVBAR -->
+<!-- NAVBAR -->
 
 
-    <div class="container my-5">
-        <!-- Send Message Form (Full Width, Top) -->
-        <div class="contact-section">
-            <h2 class="text-warning mb-4 text-center">Send us a Message</h2>
-            <form id="contactForm" onsubmit="return submitContact()">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="name" class="form-label">Your Name</label>
-                        <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
-                    </div>
+<div class="container my-5">
+    <!-- Send Message Form (Full Width, Top) -->
+    <div class="contact-section">
+        <h2 class="text-warning mb-4 text-center">Send us a Message</h2>
+        <form id="contactForm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
                 </div>
-                <div class="mb-3 mt-3">
-                    <label for="subject" class="form-label">Subject</label>
-                    <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
                 </div>
-                <div class="mb-3">
-                    <label for="message" class="form-label">Message</label>
-                    <textarea class="form-control" id="message" rows="6" placeholder="Write your message here..." required></textarea>
-                </div>
-                <div class="text-center">
-                    <button type="submit" class="btn btn-custom btn-lg">Send Message</button>
-                </div>
-            </form>
-        </div>
-        </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="6" placeholder="Write your message here..." required></textarea>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-custom btn-lg">Send Message</button>
+            </div>
+        </form>
+    </div>
+</div>
 
-       
 
-    <!-- FOOTER -->
+
+<!-- FOOTER -->
 <footer class="bg-dark text-white py-5">
     <div class="container">
         <div class="row">
-            
+
             <div class="col-md-4 mb-4">
                 <a class="navbar-brand d-flex align-items-center mb-3" href="Home.html">
                     <img src="photo/fitnes_logo.png" alt="Logo" width="120" class="me-2 filter-white">
@@ -142,10 +143,10 @@
     </div>
 </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="js/api.js"></script>
+<!-- Bootstrap JS -->
+<script src="js/api.js?v=page-popups-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script src="js/contact-page.js"></script>
+
+<script src="js/contact-page.js?v=contact-toast-1"></script>
 </body>
 </html>

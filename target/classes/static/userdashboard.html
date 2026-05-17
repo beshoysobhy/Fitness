@@ -6,13 +6,13 @@
     <title>User Dashboard - Fitness Website</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="css/userdashboard.css">
+    <link rel="stylesheet" href="css/userdashboard.css?v=dashboard-fixes-1">
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
-          <a class="navbar-brand" href="Home.html">
+          <a class="navbar-brand dashboard-brand" href="Home.html" aria-label="Fitness Home">
             <img src="photo/fitnes_logo.png" alt="Logo" width="198" height="76">
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -194,12 +194,6 @@
                         <button class="btn btn-primary w-100 mt-3" onclick="markWorkoutComplete()">
                             <i class="fas fa-check"></i> Mark Workout Complete
                         </button>
-                        <div id="workoutPopup" class="popup">
-    <div class="popup-content">
-        <div class="icon success">✔</div>
-        <p>Workout completed successfully!</p>
-    </div>
-</div>
                         <a href="workout-history.html" class="btn btn-primary w-100 mt-2">
                             Workout History
                         </a>
@@ -292,8 +286,8 @@
 
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="js/api.js"></script>
+    <script src="js/api.js?v=page-popups-1"></script>
     <script src="js/auth-guard.js"></script>
-    <script src="js/userdashboard.js"></script>
+    <script src="js/userdashboard.js?v=workout-once-daily-1"></script>
 </body>
 </html>

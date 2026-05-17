@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         await loadPhotos();
         loadStats();
     } catch (error) {
-        alert(error.message || 'Could not load dashboard data');
+        FitTrackUI.toast(error.message || 'Could not load dashboard data', 'error', 5000);
         if (error.message && error.message.toLowerCase().includes('sign in')) {
             FitTrackApi.clearSession();
             window.location.href = 'sign.html';
@@ -101,9 +101,9 @@ async function saveProfile() {
         }
 
         loadStats();
-        alert('Profile saved successfully!');
+        FitTrackUI.toast('Profile saved successfully!', 'success');
     } catch (error) {
-        alert(error.message || 'Could not save profile');
+        FitTrackUI.toast(error.message || 'Could not save profile', 'error');
     }
 }
 
@@ -148,12 +148,20 @@ function updateCircularProgress(percentage) {
 }
 
 async function markWorkoutComplete() {
+    const today = new Date().toISOString().split('T')[0];
+    const lastCompletedDate = localStorage.getItem('lastWorkoutCompletedDate');
+
+    if (lastCompletedDate === today) {
+        FitTrackUI.toast('Workout already marked for today', 'warning');
+        return;
+    }
+
     try {
         workoutProgressCache = await FitTrackApi.completeWorkout();
+        localStorage.setItem('lastWorkoutCompletedDate', today);
         loadStats();
-        alert(workoutProgressCache.message || 'Workout marked as complete! Keep going! 💪');
     } catch (error) {
-        alert(error.message || 'Could not update workout progress');
+        FitTrackUI.toast(error.message || 'Could not update workout progress', 'warning');
     }
 }
 
@@ -237,7 +245,7 @@ async function saveWeightEntry() {
     const weight = parseFloat(document.getElementById('weightValue').value);
 
     if (!date || !weight) {
-        alert('Please fill in all fields');
+        FitTrackUI.toast('Please fill in all fields', 'warning');
         return;
     }
 
@@ -253,7 +261,7 @@ async function saveWeightEntry() {
         document.getElementById('weightValue').value = '';
         document.getElementById('weightDate').valueAsDate = new Date();
     } catch (error) {
-        alert(error.message || 'Could not save weight entry');
+        FitTrackUI.toast(error.message || 'Could not save weight entry', 'error');
     }
 }
 
@@ -285,7 +293,7 @@ function handlePhotoUpload(event, type) {
             await FitTrackApi.savePhoto(type, photoData);
             displayPhoto(type, photoData);
         } catch (error) {
-            alert(error.message || 'Could not upload photo');
+            FitTrackUI.toast(error.message || 'Could not upload photo', 'error');
         }
     };
     reader.readAsDataURL(file);
@@ -309,7 +317,13 @@ async function loadPhotos() {
 async function logout() {
     const popup = document.getElementById('logoutPopup');
     if (!popup) {
-        if (confirm('Are you sure you want to logout?')) {
+        const confirmed = await FitTrackUI.confirm('Are you sure you want to logout?', {
+            title: 'Logout?',
+            confirmText: 'Logout',
+            cancelText: 'Cancel',
+            type: 'warning'
+        });
+        if (confirmed) {
             await confirmLogout();
         }
         return;

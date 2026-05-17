@@ -5,7 +5,7 @@ async function toggleHeart(event) {
     try {
         await FitTrackFavorites.toggle(currentPage, event.currentTarget);
     } catch (error) {
-        alert(error.message || 'Could not update favorites');
+        FitTrackUI.toast(error.message || 'Could not update favorites', 'error');
     }
 }
 
