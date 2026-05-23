@@ -37,39 +37,18 @@
             border-radius: 5px;
             box-sizing: border-box;
         }
-
-.register-btn {
-    width: 100%;
-    background: #e8742b;
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 500;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-.register-btn:hover {
-    background: #d9651f;
-    
-}
-
-
-.link {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 16px;
-    color: black;
-}
-
-.link a {
-    color: #e8742b;
-    text-decoration: none;
-    margin-left: 5px;
-}
-
-.link a:hover {
-    color: #ff944d;
-}
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff6600;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button:hover { background: #e65c00; }
+        .error { color: red; font-size: 12px; }
+        .link { margin-top: 20px; }
+        a { color: #ff6600; text-decoration: none; }

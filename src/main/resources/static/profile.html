@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/userdashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            background: #f4f6fb;
+        }
+
+        .profile-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: #111827;
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+
+        .avatar-preview {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e5e7eb;
+            border: 2px solid #d1d5db;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #b91c1c;
+        }
+
+        .danger-card {
+            border: 1px solid #fecaca;
+            background: #fff7f7;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="Home.html">
+            <img src="photo/fitnes_logo.png" alt="Logo" width="198" height="76">
+        </a>
+
+        <div class="collapse navbar-collapse show">
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="Home.html">HOME</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="userdashboard.html">DASHBOARD</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link active" href="profile.html">PROFILE</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="workout-history.html">WORKOUT HISTORY</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="food-diary.html">FOOD DIARY</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="profile-page">
+
+    <div class="profile-header">
+        <h1>Profile Settings</h1>
+        <p>Manage your account, fitness goals, and password.</p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6">
+            <div class="settings-card">
+                <h3><i class="fas fa-user"></i> Account Information</h3>
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img id="avatarPreview" class="avatar-preview" src="" alt="Avatar">
+                    <div>
+                        <h5 id="displayUsername">Loading...</h5>
+                        <p id="displayEmail" class="mb-1">Loading...</p>
+                        <small id="displayRole">Loading...</small>
+                    </div>
+                </div>
+
+                <form id="accountForm">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="username" class="form-control" minlength="5" maxlength="20" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Avatar URL</label>
+                        <input type="text" id="avatarUrl" class="form-control" placeholder="https://example.com/avatar.jpg">
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        Save Account
+                    </button>
+
+                    <div id="accountMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="settings-card">
+                <h3><i class="fas fa-bullseye"></i> Fitness Profile</h3>
+
+                <form id="fitnessForm">
+                    <div class="mb-3">
+                        <label class="form-label">Height / cm</label>
+                        <input type="number" id="height" class="form-control" min="50" max="260" step="0.1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Current Weight / kg</label>
+                        <input type="number" id="currentWeight" class="form-control" min="20" max="500" step="0.1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Target Weight / kg</label>
+                        <input type="number" id="targetWeight" class="form-control" min="20" max="500" step="0.1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Activity Level</label>
+                        <select id="activityLevel" class="form-control">
+                            <option value="">Select Activity Level</option>
+                            <option value="sedentary">Sedentary</option>
+                            <option value="light">Lightly Active</option>
+                            <option value="moderate">Moderately Active</option>
+                            <option value="very">Very Active</option>
+                            <option value="extra">Extra Active</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Daily Calorie Goal</label>
+                        <input type="number" id="calorieGoal" class="form-control" min="800" max="10000">
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        Save Fitness Profile
+                    </button>
+
+                    <div id="fitnessMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="settings-card">
+                <h3><i class="fas fa-lock"></i> Change Password</h3>
+
+                <form id="passwordForm">
+                    <div class="mb-3">
+                        <label class="form-label">Old Password</label>
+                        <input type="password" id="oldPassword" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">New Password</label>
+                        <input type="password" id="newPassword" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" required>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        Change Password
+                    </button>
+
+                    <div id="passwordMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="settings-card danger-card">
+                <h3><i class="fas fa-triangle-exclamation"></i> Danger Zone</h3>
+
+                <p>
+                    Delete account will disable your account. You will not be able to login again.
+                </p>
+
+                <button id="deleteAccountBtn" class="btn btn-danger w-100">
+                    Delete My Account
+                </button>
+
+                <div id="deleteMessage" class="message"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/profile-page.js"></script>
+
+</body>
+</html>

@@ -51,6 +51,16 @@
     </dependencies>
 
     <build>
+        <sourceDirectory>Backend/src/main/java</sourceDirectory>
+        <testSourceDirectory>Backend/src/test/java</testSourceDirectory>
+        <resources>
+            <resource>
+                <directory>Backend/src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
