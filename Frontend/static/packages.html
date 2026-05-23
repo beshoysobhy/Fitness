@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Plans - FitLife Gym</title>
+  
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for check icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+     <link rel="stylesheet" href="css/packages.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-2 ">
+  <div class="container-fluid">
+    
+    <a class="navbar-brand d-flex align-items-center" href="Home.html">
+      <img src="photo/fitnes_logo.png" alt="Logo" width="140" class="me-2">
+      </a>
+
+      <button class="navbar-toggler bg-black" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mx-auto fw-semibold" style="margin-left: 150px;">
+
+
+        <li class="nav-item mx-2">
+          <a class="nav-link active"  href="Home.html">HOME</a>
+        </li>
+        
+        <li class="nav-item mx-2">
+                    <a class="nav-link active" href="calc.html">
+                         CALORIES CALCULATOR
+                    </a>
+                </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link active"  href="contact.html"> CONTACT</a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a class="nav-link active" href="favorites.html">
+            <i class="fas fa-heart"></i> FAVORITES
+          </a>
+        </li>
+
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+         <li class="nav-item">
+                    <a class="btn btn-primary" href="register.html">
+                        REGISTER
+                    </a>
+                </li>
+      </ul>
+
+     
+    </div>
+</nav>
+    
+    
+<header>
+    <h1>FitLife Gym Pricing & Plans</h1>
+    <p>Choose the perfect plan to achieve your fitness goals</p>
+</header>
+
+<div class="container my-5">
+    <div class="row justify-content-center g-4">
+        <!-- Basic Plan -->
+        <div class="col-md-4">
+            <div class="card plan-card h-100 text-center text-white">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-warning">Basic Plan</h3>
+                    <div class="price">$29<span class="fs-4">/month</span></div>
+                    <ul class="list-unstyled mt-4 flex-grow-1">
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Unlimited gym access</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Group fitness classes</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Basic nutrition guide</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>App tracking</li>
+                    </ul>
+                    <a href="payment.html" class="btn btn-custom mt-auto" data-package-name="Basic Plan" data-price="29" data-billing-cycle="MONTHLY">Subscribe</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Plan (Featured) -->
+        <div class="col-md-4">
+            <div class="card plan-card featured h-100 text-center text-white position-relative overflow-hidden">
+
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-warning">Premium Plan</h3>
+                    <div class="price">$49<span class="fs-4">/month</span></div>
+                    <ul class="list-unstyled mt-4 flex-grow-1">
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>All Basic features</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Personal trainer (2/month)</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Customized nutrition plan</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Priority class booking</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Free towel service</li>
+                    </ul>
+                    <a href="payment.html" class="btn btn-custom mt-auto" data-package-name="Premium Plan" data-price="49" data-billing-cycle="MONTHLY">Subscribe</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elite Plan -->
+        <div class="col-md-4">
+            <div class="card plan-card h-100 text-center text-white">
+                <div class="card-body d-flex flex-column">
+                    <h3 class="card-title text-warning">Elite Plan</h3>
+                    <div class="price">$79<span class="fs-4">/month</span></div>
+                    <ul class="list-unstyled mt-4 flex-grow-1">
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>All Premium features</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Unlimited personal training</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Advanced nutrition coaching</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Private locker</li>
+                        <li class="my-3"><i class="fas fa-check text-warning me-2"></i>Guest passes (4/month)</li>
+                    </ul>
+                    <a href="payment.html" class="btn btn-custom mt-auto" data-package-name="Elite Plan" data-price="79" data-billing-cycle="MONTHLY">Subscribe</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nutrition Plans Section -->
+    <div class="row mt-5">
+        <div class="col-12 text-center mb-5">
+            <h2>Nutrition Plans </h2>
+            <p>Choose a plan that fits your fitness goals</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <div class="accordion" id="accordionWeightLoss">
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseWeight">
+                            Weight Loss Plan
+                        </button>
+                    </h2>
+                    <div id="collapseWeight" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <p><strong>Calorie-controlled with high protein.</strong></p>
+                            <ul class="text-start">
+                                <li>Daily: 1500–2000 kcal</li>
+                                <li>Focus: Lean proteins + veggies</li>
+                                <li>Breakfast: Greek yogurt + berries</li>
+                                <li>Lunch: Grilled chicken salad</li>
+                                <li>Dinner: Baked salmon + broccoli</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="accordion" id="accordionMuscle">
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseMuscle">
+                            Muscle Gain Plan
+                        </button>
+                    </h2>
+                    <div id="collapseMuscle" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <p><strong>Calorie surplus for growth.</strong></p>
+                            <ul class="text-start">
+                                <li>Daily: 2500–3000 kcal</li>
+                                <li>Focus: High protein + carbs</li>
+                                <li>Breakfast: Eggs + oatmeal</li>
+                                <li>Lunch: Beef rice bowl</li>
+                                <li>Dinner: Chicken pasta</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="accordion" id="accordionMaintenance">
+                <div class="accordion-item bg-transparent border-0">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseMaintenance">
+                            Maintenance Plan
+                        </button>
+                    </h2>
+                    <div id="collapseMaintenance" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <p><strong>Balanced for sustained energy.</strong></p>
+                            <ul class="text-start">
+                                <li>Daily: 2000–2500 kcal</li>
+                                <li>Focus: Balanced macros</li>
+                                <li>Breakfast: Smoothie bowl</li>
+                                <li>Lunch: Quinoa veggie bowl</li>
+                                <li>Dinner: Turkey stir-fry</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 FitLife Gym. All rights reserved.
+        <a href="sign.html" class="mx-2">Sign In</a> |
+        <a href="register.html">Register</a>
+    </p>
+</footer>
+
+ 
+    <script src="js/api.js?v=admin-payment-4"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/packages-page.js?v=admin-payment-4"></script>
+</body>
+</html>

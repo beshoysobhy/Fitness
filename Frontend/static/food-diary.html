@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Diary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/food-diary.css">
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="Home.html">
+            <img src="photo/fitnes_logo.png" alt="Logo" width="198" height="76">
+        </a>
+
+        <div class="collapse navbar-collapse show">
+            <ul class="navbar-nav mx-auto fw-semibold">
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="Home.html">HOME</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="userdashboard.html">DASHBOARD</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="profile.html">PROFILE</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link active" href="food-diary.html">FOOD DIARY</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="food-page">
+
+    <div class="food-header">
+        <h1>Food Diary</h1>
+        <p>Track what you eat every day and calculate total calories.</p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-5">
+            <div class="food-card">
+                <h3>Add Food</h3>
+
+                <form id="foodDiaryForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="diaryDate" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Food</label>
+                        <select id="foodId" class="form-control" required>
+                            <option value="">Loading foods...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Grams</label>
+                        <input type="number" id="grams" class="form-control" min="1" step="0.1" required>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        Add to Diary
+                    </button>
+
+                    <div id="foodMessage" class="message"></div>
+                </form>
+            </div>
+
+            <div class="food-card">
+                <div class="summary-box">
+                    <p>Total Calories Today</p>
+                    <h2 id="totalCalories">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="food-card">
+                <h3>Your Diary</h3>
+
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Grams</th>
+                        <th>Calories</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="diaryTableBody">
+                    <tr>
+                        <td colspan="4">Loading...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js?v=page-popups-1"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/food-diary-page.js"></script>
+
+</body>
+</html>
