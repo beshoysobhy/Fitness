@@ -1,10 +1,8 @@
 package com.fitness.service;
 
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import com.fitness.dto.ContactRequest;
 import com.fitness.dto.ContactResponse;
 import com.fitness.model.ContactMessage;
@@ -27,11 +25,5 @@ public class ContactService {
         message.setMessage(request.message().trim());
         return ContactResponse.from(contactRepository.save(message));
     }
-
-    @Transactional(readOnly = true)
-    public List<ContactResponse> getAll() {
-        return contactRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt")).stream()
-                .map(ContactResponse::from)
-                .toList();
-    }
+    // MR-05: removed unused getAll() — admin reads contacts via AdminService.getMessages()
 }

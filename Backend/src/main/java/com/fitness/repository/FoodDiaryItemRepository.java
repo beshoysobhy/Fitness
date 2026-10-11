@@ -9,4 +9,6 @@ import java.util.List;
 public interface FoodDiaryItemRepository extends JpaRepository<FoodDiaryItem, Long> {
 
     List<FoodDiaryItem> findByUserIdAndDiaryDateOrderByCreatedAtDesc(Long userId, LocalDate diaryDate);
+
+    boolean existsByFoodId(Long foodId);
 }

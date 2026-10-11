@@ -148,7 +148,7 @@ public class AuthService {
         UserAccount user = userRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> ApiException.notFound("No account found with this email"));
 
-        String token = tokenGenerator.generate();
+        String token = tokenGenerator.generateToken();
 
         PasswordResetToken resetToken = new PasswordResetToken();
         resetToken.setUser(user);

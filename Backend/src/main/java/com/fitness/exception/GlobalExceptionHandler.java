@@ -40,10 +40,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleUnexpected(Exception ex) {
+        // MR-04: never expose internal exception details (stack traces, SQL errors) to clients
         ApiError error = new ApiError(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                "Unexpected server error",
-                List.of(ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage()),
+                "An unexpected error occurred. Please try again later.",
+                List.of(),
                 Instant.now()
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);

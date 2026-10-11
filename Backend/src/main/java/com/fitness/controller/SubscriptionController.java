@@ -3,8 +3,11 @@ package com.fitness.controller;
 import com.fitness.service.AuthService;
 import com.fitness.model.UserAccount;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,5 +40,13 @@ public class SubscriptionController {
                                           @Valid @RequestBody SubscriptionRequest request) {
         UserAccount user = authService.requireUser(authorizationHeader);
         return subscriptionService.create(user, request);
+    }
+
+    // MR-09: Perfective — cancel subscription
+    @PutMapping("/{id}/cancel")
+    public ResponseEntity<SubscriptionResponse> cancel(@RequestHeader("Authorization") String authorizationHeader,
+                                                       @PathVariable Long id) {
+        UserAccount user = authService.requireUser(authorizationHeader);
+        return ResponseEntity.ok(subscriptionService.cancel(user, id));
     }
 }

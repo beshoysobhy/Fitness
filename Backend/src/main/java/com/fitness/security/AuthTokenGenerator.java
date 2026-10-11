@@ -15,8 +15,5 @@ public class AuthTokenGenerator {
         secureRandom.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
-
-    public String generate() {
-        return generateToken();
-    }
+    // MR-06: removed duplicate generate() alias — callers updated to use generateToken()
 }

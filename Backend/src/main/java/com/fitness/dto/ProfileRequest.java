@@ -4,6 +4,8 @@ import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
@@ -20,6 +22,12 @@ public record ProfileRequest(
         @DecimalMax(value = "500.0", message = "target weight must be realistic")
         BigDecimal targetWeight,
 
+        // MR-08: validate activityLevel to a known set of values
+        @Pattern(
+            regexp = "^(sedentary|lightly_active|moderately_active|very_active|extra_active)$",
+            message = "activityLevel must be one of: sedentary, lightly_active, moderately_active, very_active, extra_active"
+        )
+        @Size(max = 40)
         String activityLevel,
 
         @Min(800) @Max(10000)

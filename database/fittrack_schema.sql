@@ -4,12 +4,15 @@ USE fittrack_db;
 -- Spring Boot/JPA will create and update these tables automatically when spring.jpa.hibernate.ddl-auto=update.
 -- This file is kept as a clear database reference for the project.
 
+-- MR-10 (Adaptive): schema updated to match all JPA entities (previously several tables and columns were missing)
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(40) NOT NULL UNIQUE,
     email VARCHAR(120) NOT NULL UNIQUE,
     password_hash VARCHAR(120) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'USER',
+    avatar_url VARCHAR(255),
+    active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -96,4 +99,60 @@ CREATE TABLE IF NOT EXISTS subscriptions (
     status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
     started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_subscriptions_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Tables that were missing from the original schema file (added by MR-10)
+
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    token VARCHAR(100) NOT NULL UNIQUE,
+    expires_at TIMESTAMP NOT NULL,
+    used BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_reset_tokens_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS foods (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    calories_per_100g DECIMAL(8,2) NOT NULL,
+    protein_per_100g DECIMAL(8,2) NOT NULL,
+    carbs_per_100g DECIMAL(8,2) NOT NULL,
+    fat_per_100g DECIMAL(8,2) NOT NULL,
+    category VARCHAR(60)
+);
+
+CREATE TABLE IF NOT EXISTS food_diary_items (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    food_id BIGINT NOT NULL,
+    diary_date DATE NOT NULL,
+    quantity_grams DECIMAL(8,2) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_diary_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT fk_diary_food FOREIGN KEY (food_id) REFERENCES foods(id)
+);
+
+CREATE TABLE IF NOT EXISTS workout_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    workout_name VARCHAR(120) NOT NULL,
+    workout_date DATE NOT NULL,
+    duration_minutes INT,
+    calories_burned INT,
+    notes TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_workout_logs_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- MR-12 (Enhancement): waiting list for subscription packages
+CREATE TABLE IF NOT EXISTS subscription_waiting_list (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    package_name VARCHAR(80) NOT NULL,
+    position INT NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'WAITING',
+    joined_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_waitinglist_user FOREIGN KEY (user_id) REFERENCES users(id)
 );

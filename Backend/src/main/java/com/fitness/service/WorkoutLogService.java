@@ -26,6 +26,7 @@ public class WorkoutLogService {
         this.authService = authService;
     }
 
+    @Transactional(readOnly = true)
     public List<WorkoutLogResponse> getMyWorkoutLogs(String authorizationHeader) {
         UserAccount user = authService.requireUser(authorizationHeader);
 
