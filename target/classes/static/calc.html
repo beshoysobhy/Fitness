@@ -1,4 +1,4 @@
-<html>
+﻿<html>
     <head>
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/calc.css"> 
@@ -60,12 +60,7 @@
 
   <label class="mb-1">Select Food:</label>
   <select id="food" class="form-select mb-3">
-    <option value="165">Grilled Chicken (165 calories per 100g)</option>
-    <option value="250">Cooked Rice (250 calories per 100g)</option>
-    <option value="89">Banana (89 calories per 100g)</option>
-    <option value="52">Apple (52 calories per 100g)</option>
-    <option value="350">Cooked Pasta (350 calories per 100g)</option>
-    <option value="280">Beef (280 calories per 100g)</option>
+    <option value="">Loading foods...</option>
   </select>
 
   <label class="mb-1">Enter Weight (grams):</label>
@@ -79,31 +74,38 @@
 
 <script src="js/api.js"></script>
 <script>
-function calcFood() {
-    // 1. Get the selected food's calorie value (calories per 100g)
-    const foodSelect = document.getElementById('food');
-    const caloriesPer100g = parseFloat(foodSelect.value); // The <option> value is the cal/100g
+// MR-11: load foods from the database instead of a hard-coded list
+async function loadFoodOptions() {
+    try {
+        const foods = await FitTrackApi.getFoods();
+        const select = document.getElementById('food');
+        select.innerHTML = foods.map(f =>
+            `<option value="${f.name}">${f.name} (${f.caloriesPer100g} calories per 100g)</option>`
+        ).join('');
+    } catch (e) {
+        document.getElementById('food').innerHTML = '<option value="">Could not load foods</option>';
+    }
+}
 
-    // 2. Get the entered weight in grams
-    const gramsInput = document.getElementById('grams');
-    const totalGrams = parseFloat(gramsInput.value);
-
-    // 3. Get the result display element
+async function calcFood() {
+    const foodName = document.getElementById('food').value;
+    const totalGrams = parseFloat(document.getElementById('grams').value);
     const resultElement = document.getElementById('foodResult');
 
-    // Basic validation to check if the inputs are valid numbers
-    if (isNaN(caloriesPer100g) || isNaN(totalGrams) || totalGrams <= 0) {
+    if (!foodName || isNaN(totalGrams) || totalGrams <= 0) {
         resultElement.innerHTML = "Please select a food and enter a valid weight in grams.";
-        return; // Stop the function if input is invalid
+        return;
     }
 
-    // 4. Calculate the total calories
-    // Formula: (Calories per 100g / 100) * Total Grams
-    const totalCalories = (caloriesPer100g / 100) * totalGrams;
-
-    // 5. Display the result
-    resultElement.innerHTML = `Result: ${totalGrams}g of ${foodSelect.options[foodSelect.selectedIndex].text.split('(')[0].trim()} contains approximately ${totalCalories.toFixed(1)} Calories `;
+    try {
+        const result = await FitTrackApi.calculateCalories(foodName, totalGrams);
+        resultElement.innerHTML = `Result: ${result.grams}g of ${result.foodName} contains approximately ${result.totalCalories.toFixed(1)} Calories`;
+    } catch (e) {
+        resultElement.innerHTML = e.message || "Could not calculate calories.";
+    }
 }
+
+loadFoodOptions();
 </script>
 
 

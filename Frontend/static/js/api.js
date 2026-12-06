@@ -191,6 +191,19 @@ const FitTrackApi = {
         return this.request(`/admin/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
     },
 
+    // MR-11 (Perfective): food management endpoints for admin panel
+    getFoods() {
+        return this.request('/foods');
+    },
+
+    adminCreateFood(payload) {
+        return this.request('/foods', { method: 'POST', body: JSON.stringify(payload) });
+    },
+
+    adminDeleteFood(foodId) {
+        return this.request(`/foods/${encodeURIComponent(foodId)}`, { method: 'DELETE' });
+    },
+
     calculateCalories(food, grams) {
         return this.request(`/calories/calculate?food=${encodeURIComponent(food)}&grams=${encodeURIComponent(grams)}`);
     }

@@ -1,4 +1,4 @@
-let adminCurrentUser = null;
+﻿let adminCurrentUser = null;
 let adminMessagesCache = [];
 let adminUsersCache = [];
 let adminSubscriptionsCache = [];
@@ -11,7 +11,8 @@ const ADMIN_SECTIONS = {
     newMessages: 'messagesDetails',
     favorites: 'favoritesDetails',
     subscriptions: 'subscriptionsDetails',
-    weights: 'weightEntriesDetails'
+    weights: 'weightEntriesDetails',
+    foods: 'foodsDetails'
 };
 
 document.addEventListener('DOMContentLoaded', loadAdminDashboard);
@@ -54,6 +55,7 @@ async function loadAdminDashboard() {
         renderSubscriptions(subscriptions);
         renderFavorites(favorites);
         renderWeightEntries(weightEntries);
+        await loadFoods();
         openAdminDetails('users', false);
 
     } catch (error) {
@@ -68,11 +70,12 @@ function renderSummary(summary) {
         ['New Messages', summary.newContactMessages, 'fa-bell', 'newMessages'],
         ['Favorites', summary.favorites, 'fa-heart', 'favorites'],
         ['Subscriptions', summary.subscriptions, 'fa-credit-card', 'subscriptions'],
-        ['Weight Entries', summary.weightEntries, 'fa-chart-line', 'weights']
+        ['Weight Entries', summary.weightEntries, 'fa-chart-line', 'weights'],
+        ['Foods', summary.foods != null ? summary.foods : adminFoodsCache.length, 'fa-utensils', 'foods']
     ];
 
     document.getElementById('summaryCards').innerHTML = cards.map(card => `
-        <div class="col-md-4 col-lg-2">
+        <div class="col">
             <div class="summary-card admin-summary-card text-center h-100" data-view="${card[3]}" role="button" tabindex="0">
                 <i class="fas ${card[2]} fs-3 mb-2"></i>
                 <h3>${card[1]}</h3>
@@ -305,6 +308,7 @@ async function deleteUser(userId) {
         renderSubscriptions(subscriptions);
         renderFavorites(favorites);
         renderWeightEntries(weightEntries);
+        await loadFoods();
         openAdminDetails('users', false);
         showAdminSuccess('Account deleted successfully.');
     } catch (error) {
@@ -350,4 +354,78 @@ function escapeHtml(value) {
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;')
         .replaceAll("'", '&#039;');
+}
+
+let adminFoodsCache = [];
+
+async function loadFoods() {
+    try {
+        const foods = await FitTrackApi.getFoods();
+        adminFoodsCache = foods;
+        renderFoods(foods);
+    } catch (error) {
+        FitTrackUI.toast(error.message || 'Could not load foods', 'error');
+    }
+}
+
+function renderFoods(foods) {
+    const tableBody = document.getElementById('foodsTable');
+    const countBadge = document.getElementById('foodsCount');
+    countBadge.textContent = `${foods.length} food${foods.length === 1 ? '' : 's'}`;
+
+    if (foods.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-white-50 py-4">No foods yet.</td></tr>`;
+        return;
+    }
+
+    tableBody.innerHTML = foods.map(food => `
+        <tr>
+            <td>${food.id}</td>
+            <td>${escapeHtml(food.name)}</td>
+            <td>${Number(food.caloriesPer100g || 0).toFixed(1)}</td>
+            <td>${food.proteinPer100g != null ? Number(food.proteinPer100g).toFixed(1) : '-'}</td>
+            <td>${food.carbsPer100g != null ? Number(food.carbsPer100g).toFixed(1) : '-'}</td>
+            <td>${food.fatPer100g != null ? Number(food.fatPer100g).toFixed(1) : '-'}</td>
+            <td><button type="button" class="btn btn-sm btn-danger" onclick="deleteFood(${food.id})"><i class="fas fa-trash"></i> Delete</button></td>
+        </tr>
+    `).join('');
+}
+
+async function addFood(event) {
+    event.preventDefault();
+    const payload = {
+        name: document.getElementById('foodName').value.trim(),
+        caloriesPer100g: parseFloat(document.getElementById('foodCalories').value),
+        proteinPer100g: parseFloat(document.getElementById('foodProtein').value),
+        carbsPer100g: parseFloat(document.getElementById('foodCarbs').value),
+        fatPer100g: parseFloat(document.getElementById('foodFat').value)
+    };
+
+    try {
+        await FitTrackApi.adminCreateFood(payload);
+        document.getElementById('addFoodForm').reset();
+        await loadFoods();
+        showAdminSuccess(`Food "${payload.name}" added successfully.`);
+    } catch (error) {
+        FitTrackUI.toast(error.message || 'Could not add food', 'error');
+    }
+}
+
+async function deleteFood(foodId) {
+    const confirmed = await FitTrackUI.confirm('Delete this food item?', {
+        title: 'Delete food',
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+        type: 'warning',
+        danger: true
+    });
+    if (!confirmed) return;
+
+    try {
+        await FitTrackApi.adminDeleteFood(foodId);
+        await loadFoods();
+        showAdminSuccess('Food deleted successfully.');
+    } catch (error) {
+        FitTrackUI.toast(error.message || 'Could not delete food', 'error');
+    }
 }

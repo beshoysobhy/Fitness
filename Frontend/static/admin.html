@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -173,12 +173,62 @@
                 </div>
             </div>
 
-        </div>
+
+            <!-- MR-11 (Perfective): Food Management section added to admin panel -->
+            <div class="col-12">
+                <div class="admin-card admin-detail-section" id="foodsDetails">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h4 class="text-warning mb-0"><i class="fas fa-utensils"></i> Food Management</h4>
+                        <span class="badge bg-warning text-dark" id="foodsCount">0 foods</span>
+                    </div>
+                    <form id="addFoodForm" class="row g-2 mb-3" onsubmit="addFood(event)">
+                        <div class="col-md-3">
+                            <label class="form-label text-white-50 small mb-1">Name</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" id="foodName" placeholder="e.g. Tuna" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label text-white-50 small mb-1">Calories / 100g</label>
+                            <input type="number" step="0.1" min="0" class="form-control bg-dark text-white border-secondary" id="foodCalories" placeholder="e.g. 116" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label text-white-50 small mb-1">Protein / 100g</label>
+                            <input type="number" step="0.1" min="0" class="form-control bg-dark text-white border-secondary" required id="foodProtein" placeholder="e.g. 26">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label text-white-50 small mb-1">Carbs / 100g</label>
+                            <input type="number" step="0.1" min="0" class="form-control bg-dark text-white border-secondary" required id="foodCarbs" placeholder="e.g. 0">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label text-white-50 small mb-1">Fat / 100g</label>
+                            <input type="number" step="0.1" min="0" class="form-control bg-dark text-white border-secondary" required id="foodFat" placeholder="e.g. 1">
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-warning w-100">Add</button>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle admin-details-table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Calories/100g</th>
+                                <th>Protein</th>
+                                <th>Carbs</th>
+                                <th>Fat</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody id="foodsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>        </div>
     </div>
 </div>
 
-<script src="js/api.js?v=admin-auth-popups-1"></script>
+<script src="js/api.js?v=food-mgmt-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/admin-page.js?v=admin-auth-popups-1"></script>
+<script src="js/admin-page.js?v=food-mgmt-1"></script>
 </body>
 </html>
