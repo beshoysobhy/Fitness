@@ -10,4 +10,6 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Long
     Optional<Subscription> findFirstByUserIdAndStatusOrderByStartedAtDesc(Long userId, String status);
     List<Subscription> findByUserIdOrderByStartedAtDesc(Long userId);
     List<Subscription> findAllByOrderByStartedAtDesc();
+    boolean existsByUserIdAndPackageNameIgnoreCaseAndStatus(Long userId, String packageName, String status);
+    int countByPackageNameIgnoreCaseAndStatus(String packageName, String status);
 }

@@ -5,6 +5,7 @@ import com.fitness.dto.WaitingListResponse;
 import com.fitness.exception.ApiException;
 import com.fitness.model.SubscriptionWaitingList;
 import com.fitness.model.UserAccount;
+import com.fitness.repository.SubscriptionRepository;
 import com.fitness.repository.SubscriptionWaitingListRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,9 +24,12 @@ public class WaitingListService {
     );
 
     private final SubscriptionWaitingListRepository waitingListRepository;
+    private final SubscriptionRepository activeSubscriptionRepository;
 
-    public WaitingListService(SubscriptionWaitingListRepository waitingListRepository) {
+    public WaitingListService(SubscriptionWaitingListRepository waitingListRepository,
+                              SubscriptionRepository activeSubscriptionRepository) {
         this.waitingListRepository = waitingListRepository;
+        this.activeSubscriptionRepository = activeSubscriptionRepository;
     }
 
     public static int capacityFor(String packageName) {
@@ -43,6 +47,11 @@ public class WaitingListService {
     @Transactional
     public WaitingListResponse join(UserAccount user, WaitingListRequest request) {
         String pkg = request.packageName().trim();
+
+        // block users who already hold an active subscription for this package
+        if (activeSubscriptionRepository.existsByUserIdAndPackageNameIgnoreCaseAndStatus(user.getId(), pkg, "ACTIVE")) {
+            throw ApiException.badRequest("You already have an active subscription for this package");
+        }
 
         // prevent joining the same list twice
         if (waitingListRepository.existsByUserIdAndPackageNameAndStatus(user.getId(), pkg, "WAITING")) {

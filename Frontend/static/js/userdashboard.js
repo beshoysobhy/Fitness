@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         initializeWeightChart();
         await loadPhotos();
         loadStats();
+        await loadWaitingList();
     } catch (error) {
         FitTrackUI.toast(error.message || 'Could not load dashboard data', 'error', 5000);
         if (error.message && error.message.toLowerCase().includes('sign in')) {
@@ -358,4 +359,38 @@ function toNumberOrNull(value) {
 function toIntegerOrNull(value) {
     if (value === null || value === undefined || value === '') return null;
     return parseInt(value, 10);
+}
+
+// MR-14: Waiting List
+async function loadWaitingList() {
+    try {
+        const entries = await FitTrackApi.getMyWaitingList();
+        const active = entries.filter(e => e.status === 'WAITING' || e.status === 'PROMOTED');
+        const section = document.getElementById('waitingListSection');
+        const tbody   = document.getElementById('waitingListTable');
+        if (!active.length) { section.style.display = 'none'; return; }
+        section.style.display = '';
+        tbody.innerHTML = active.map(e => `
+            <tr>
+                <td class="text-capitalize">${e.packageName}</td>
+                <td>${e.status === 'PROMOTED' ? '—' : '#' + e.position}</td>
+                <td><span class="badge ${e.status === 'PROMOTED' ? 'bg-success' : 'bg-warning text-dark'}">${e.status}</span></td>
+                <td>${new Date(e.joinedAt).toLocaleDateString()}</td>
+                <td>${e.status === 'WAITING'
+                    ? `<button class="btn btn-sm btn-outline-danger" onclick="leaveWaitingList(${e.id}, this)">Leave</button>`
+                    : '<span class="text-success small">Go subscribe!</span>'}</td>
+            </tr>`).join('');
+    } catch (_) { /* non-critical */ }
+}
+
+async function leaveWaitingList(entryId, btn) {
+    btn.disabled = true;
+    try {
+        await FitTrackApi.leaveWaitingList(entryId);
+        await loadWaitingList();
+        FitTrackUI.toast('Removed from waiting list', 'success', 3000);
+    } catch (err) {
+        btn.disabled = false;
+        FitTrackUI.toast(err.message, 'error', 4000);
+    }
 }

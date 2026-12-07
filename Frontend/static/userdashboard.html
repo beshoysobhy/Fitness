@@ -204,6 +204,30 @@
                 </div>
             </div>
 
+            <!-- MR-14: Waiting List Status -->
+            <div class="col-12 mb-4" id="waitingListSection" style="display:none">
+                <div class="dashboard-card">
+                    <h2 class="card-title">
+                        <i class="fas fa-clock"></i> Waiting List
+                    </h2>
+                    <p class="text-muted small mb-3">Packages you are queued for. You will be promoted automatically when a spot opens.</p>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Package</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                    <th>Joined At</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="waitingListTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Before & After Photos -->
             <div class="col-12 mb-4">
                 <div class="dashboard-card">
@@ -288,6 +312,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/api.js?v=page-popups-1"></script>
     <script src="js/auth-guard.js"></script>
-    <script src="js/userdashboard.js?v=workout-once-daily-1"></script>
+    <script src="js/userdashboard.js?v=waitinglist-1"></script>
 </body>
 </html>

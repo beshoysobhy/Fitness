@@ -56,6 +56,7 @@ async function loadAdminDashboard() {
         renderFavorites(favorites);
         renderWeightEntries(weightEntries);
         await loadFoods();
+        await loadAdminWaitingList();
         openAdminDetails('users', false);
 
     } catch (error) {
@@ -309,6 +310,7 @@ async function deleteUser(userId) {
         renderFavorites(favorites);
         renderWeightEntries(weightEntries);
         await loadFoods();
+        await loadAdminWaitingList();
         openAdminDetails('users', false);
         showAdminSuccess('Account deleted successfully.');
     } catch (error) {
@@ -427,5 +429,31 @@ async function deleteFood(foodId) {
         showAdminSuccess('Food deleted successfully.');
     } catch (error) {
         FitTrackUI.toast(error.message || 'Could not delete food', 'error');
+    }
+}
+
+// MR-14: Waiting List admin view
+async function loadAdminWaitingList() {
+    try {
+        const entries = await FitTrackApi.adminWaitingList();
+        const tbody  = document.getElementById('waitingListAdminTable');
+        const badge  = document.getElementById('waitingListCount');
+        const active = entries.filter(e => e.status === 'WAITING' || e.status === 'PROMOTED');
+        badge.textContent = `${active.length} entr${active.length === 1 ? 'y' : 'ies'}`;
+        if (!entries.length) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center text-white-50 py-4">No waiting list entries.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = entries.map(e => `
+            <tr>
+                <td>${escapeHtml(e.username)}</td>
+                <td>${escapeHtml(e.email)}</td>
+                <td class="text-capitalize">${escapeHtml(e.packageName)}</td>
+                <td>${e.status === 'WAITING' ? '#' + e.position : '—'}</td>
+                <td><span class="badge ${e.status === 'PROMOTED' ? 'bg-success' : e.status === 'CANCELLED' ? 'bg-secondary' : 'bg-warning text-dark'}">${e.status}</span></td>
+                <td>${new Date(e.joinedAt).toLocaleDateString()}</td>
+            </tr>`).join('');
+    } catch (error) {
+        FitTrackUI.toast(error.message || 'Could not load waiting list', 'error');
     }
 }

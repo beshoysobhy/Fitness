@@ -1,8 +1,10 @@
 package com.fitness.controller;
 
+import com.fitness.dto.AdminWaitingListResponse;
 import com.fitness.dto.WaitingListRequest;
 import com.fitness.dto.WaitingListResponse;
 import com.fitness.model.UserAccount;
+import com.fitness.repository.SubscriptionWaitingListRepository;
 import com.fitness.service.AuthService;
 import com.fitness.service.WaitingListService;
 import jakarta.validation.Valid;
@@ -37,10 +39,13 @@ public class WaitingListController {
 
     private final AuthService authService;
     private final WaitingListService waitingListService;
+    private final SubscriptionWaitingListRepository waitingListRepository;
 
-    public WaitingListController(AuthService authService, WaitingListService waitingListService) {
+    public WaitingListController(AuthService authService, WaitingListService waitingListService,
+                                  SubscriptionWaitingListRepository waitingListRepository) {
         this.authService = authService;
         this.waitingListService = waitingListService;
+        this.waitingListRepository = waitingListRepository;
     }
 
     @GetMapping("/me")
@@ -66,5 +71,16 @@ public class WaitingListController {
         UserAccount user = authService.requireUser(authorizationHeader);
         waitingListService.leave(user, id);
         return ResponseEntity.noContent().build();
+    }
+
+    /** MR-14: admin view — all waiting list entries ordered by package then position. */
+    @GetMapping("/admin/all")
+    public List<AdminWaitingListResponse> adminGetAll(
+            @RequestHeader("Authorization") String authorizationHeader) {
+        authService.requireAdmin(authorizationHeader);
+        return waitingListRepository.findAllByOrderByPackageNameAscPositionAsc()
+                .stream()
+                .map(AdminWaitingListResponse::from)
+                .toList();
     }
 }

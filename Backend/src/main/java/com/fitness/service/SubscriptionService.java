@@ -46,11 +46,9 @@ public class SubscriptionService {
                 });
 
         // MR-11: enforce package capacity — redirect to waiting list if full
+        // Preventive refactoring (MR-14): replaced full-table stream filter with a targeted DB count query
         int capacity = WaitingListService.capacityFor(pkg);
-        int activeCount = (int) subscriptionRepository.findAllByOrderByStartedAtDesc()
-                .stream()
-                .filter(s -> s.getPackageName().equalsIgnoreCase(pkg) && "ACTIVE".equals(s.getStatus()))
-                .count();
+        int activeCount = subscriptionRepository.countByPackageNameIgnoreCaseAndStatus(pkg, "ACTIVE");
         if (activeCount >= capacity) {
             throw ApiException.badRequest(
                     "This package is currently full (capacity: " + capacity + "). " +

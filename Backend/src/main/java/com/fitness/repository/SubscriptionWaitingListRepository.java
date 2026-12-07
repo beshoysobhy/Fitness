@@ -22,4 +22,6 @@ public interface SubscriptionWaitingListRepository extends JpaRepository<Subscri
 
     @Query("SELECT MAX(w.position) FROM SubscriptionWaitingList w WHERE w.packageName = :pkg AND w.status = 'WAITING'")
     Optional<Integer> findMaxPositionByPackageName(@Param("pkg") String packageName);
+
+    List<SubscriptionWaitingList> findAllByOrderByPackageNameAscPositionAsc();
 }
