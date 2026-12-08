@@ -57,7 +57,6 @@
 
     <build>
         <sourceDirectory>Backend/src/main/java</sourceDirectory>
-        <testSourceDirectory>Backend/src/test/java</testSourceDirectory>
         <resources>
             <resource>
                 <directory>Backend/src/main/resources</directory>

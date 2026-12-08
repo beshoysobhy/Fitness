@@ -204,8 +204,30 @@ const FitTrackApi = {
         return this.request(`/foods/${encodeURIComponent(foodId)}`, { method: 'DELETE' });
     },
 
+    // MR-14: admin waiting list
+    adminWaitingList() {
+        return this.request('/waitinglist/admin/all');
+    },
+
     calculateCalories(food, grams) {
         return this.request(`/calories/calculate?food=${encodeURIComponent(food)}&grams=${encodeURIComponent(grams)}`);
+    },
+
+    // MR-14 (Enhancement): Waiting List
+    getMyWaitingList() {
+        return this.request('/waitinglist/me');
+    },
+
+    joinWaitingList(packageName) {
+        return this.request('/waitinglist', { method: 'POST', body: JSON.stringify({ packageName }) });
+    },
+
+    leaveWaitingList(entryId) {
+        return this.request(`/waitinglist/${encodeURIComponent(entryId)}`, { method: 'DELETE' });
+    },
+
+    getPackageStatus(packageName) {
+        return this.request(`/subscriptions/package-status?packageName=${encodeURIComponent(packageName)}`);
     }
 };
 
